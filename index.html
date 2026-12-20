@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="emerald" data-text="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Sage — Meet Sage, Your Colorful Smart Farming Studio</title>
+<meta name="description" content="Project Sage is a colorful, multilingual smart farming web app featuring Sage AI Guide, 20 crops, smart cropping ideas, weather risk insights, irrigation guidance, and profit estimation in English, Tamil, Hindi, French, and Spanish.">
+<meta name="author" content="I S Shathrak Joel">
+<meta name="theme-color" content="#059669">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Project Sage">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project Sage — Smart Farming Studio & AI Guide">
+<meta property="og:description" content="20 crops, smart cropping ideas, 5 languages, voice-enabled Sage AI guide, weather risk insights, and profit estimator.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Project Sage — Smart Farming Studio">
+<meta name="twitter:description" content="Multilingual smart farming web app with Sage AI guide, 20 crops, and 4 color themes.">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4faf7;
+  --hero-grad:linear-gradient(120deg,#064e3b 0%,#0f766e 38%,#16a34a 72%,#65a30d 100%);
+  --hero-glow-1:#fde047;
+  --hero-glow-2:#38bdf8;
+  --accent-grad:linear-gradient(95deg,#059669,#0ea5e9,#8b5cf6);
+  --accent-dark-grad:linear-gradient(95deg,#6ee7b7,#7dd3fc,#d8b4fe);
+  --sage-grad:linear-gradient(135deg,#059669,#0ea5e9 52%,#8b5cf6);
+  --bg-mesh:
+    radial-gradient(circle at 8% 8%,rgba(16,185,129,.20),transparent 36%),
+    radial-gradient(circle at 92% 4%,rgba(14,165,233,.18),transparent 34%),
+    radial-gradient(circle at 82% 88%,rgba(245,158,11,.14),transparent 38%),
+    radial-gradient(circle at 12% 82%,rgba(168,85,247,.12),transparent 38%);
+  --surface:#ffffff;
+  --surface-soft:#f2f8f5;
+  --ink:#12251c;
+  --muted:#51685d;
+  --line:#d5e7de;
+  --shadow:0 12px 32px rgba(10,58,38,.09);
+  --shadow-hover:0 18px 42px rgba(10,58,38,.16);
+  --emerald:#10b981;
+  --sky:#0ea5e9;
+  --amber:#f59e0b;
+  --violet:#8b5cf6;
+  --pink:#ec4899;
+  --chip:#e6f6ee;
+  --chip-ink:#065f46;
+  --focus:#0ea5e9;
+  --radius:21px;
+}
+html[data-palette="sunset"]{
+  --bg:#fff8f3;
+  --hero-grad:linear-gradient(120deg,#7c2d12 0%,#c2410c 36%,#ea580c 68%,#eab308 100%);
+  --hero-glow-1:#fef08a;--hero-glow-2:#fb7185;
+  --accent-grad:linear-gradient(95deg,#ea580c,#ec4899,#8b5cf6);
+  --sage-grad:linear-gradient(135deg,#ea580c,#ec4899 55%,#f59e0b);
+  --bg-mesh:
+    radial-gradient(circle at 8% 8%,rgba(249,115,22,.20),transparent 36%),
+    radial-gradient(circle at 92% 4%,rgba(236,72,153,.16),transparent 34%),
+    radial-gradient(circle at 82% 88%,rgba(234,179,8,.16),transparent 38%),
+    radial-gradient(circle at 12% 82%,rgba(168,85,247,.12),transparent 38%);
+  --surface-soft:#fff3eb;--line:#f2d8c9;--chip:#ffedd5;--chip-ink:#9a3412;
+}
+html[data-palette="ocean"]{
+  --bg:#f2f9fd;
+  --hero-grad:linear-gradient(120deg,#0c4a6e 0%,#0369a1 38%,#0891b2 72%,#10b981 100%);
+  --hero-glow-1:#67e8f9;--hero-glow-2:#a5b4fc;
+  --accent-grad:linear-gradient(95deg,#0284c7,#06b6d4,#10b981);
+  --sage-grad:linear-gradient(135deg,#0284c7,#06b6d4 52%,#6366f1);
+  --bg-mesh:
+    radial-gradient(circle at 8% 8%,rgba(14,165,233,.20),transparent 36%),
+    radial-gradient(circle at 92% 4%,rgba(6,182,212,.18),transparent 34%),
+    radial-gradient(circle at 82% 88%,rgba(16,185,129,.15),transparent 38%),
+    radial-gradient(circle at 12% 82%,rgba(99,102,241,.14),transparent 38%);
+  --surface-soft:#edf7fc;--line:#cde3ef;--chip:#e0f2fe;--chip-ink:#075985;
+}
+html[data-palette="lavender"]{
+  --bg:#f8f5ff;
+  --hero-grad:linear-gradient(120deg,#3b0764 0%,#6d28d9 38%,#a21caf 72%,#ec4899 100%);
+  --hero-glow-1:#f9a8d4;--hero-glow-2:#6ee7b7;
+  --accent-grad:linear-gradient(95deg,#7c3aed,#ec4899,#0ea5e9);
+  --sage-grad:linear-gradient(135deg,#7c3aed,#d946ef 52%,#06b6d4);
+  --bg-mesh:
+    radial-gradient(circle at 8% 8%,rgba(139,92,246,.20),transparent 36%),
+    radial-gradient(circle at 92% 4%,rgba(236,72,153,.16),transparent 34%),
+    radial-gradient(circle at 82% 88%,rgba(16,185,129,.14),transparent 38%),
+    radial-gradient(circle at 12% 82%,rgba(14,165,233,.14),transparent 38%);
+  --surface-soft:#f5effe;--line:#dfd3f7;--chip:#ede9fe;--chip-ink:#5b21b6;
+}
+html[data-theme="dark"]{
+  --bg:#0b1512;
+  --bg-mesh:
+    radial-gradient(circle at 10% 10%,rgba(16,185,129,.22),transparent 36%),
+    radial-gradient(circle at 90% 8%,rgba(14,165,233,.20),transparent 36%),
+    radial-gradient(circle at 80% 88%,rgba(245,158,11,.15),transparent 38%),
+    radial-gradient(circle at 12% 80%,rgba(168,85,247,.18),transparent 38%);
+  --surface:#12231e;
+  --surface-soft:#182e27;
+  --ink:#eef9f3;
+  --muted:#a6c2b4;
+  --line:#254337;
+  --shadow:0 14px 36px rgba(0,0,0,.40);
+  --shadow-hover:0 20px 46px rgba(0,0,0,.55);
+  --chip:#1c3d30;
+  --chip-ink:#a7f3d0;
+}
+html[data-theme="dark"][data-palette="sunset"]{--bg:#190f0b;--surface:#261712;--surface-soft:#331f18;--line:#4e3025;--chip:#452417;--chip-ink:#fdba74}
+html[data-theme="dark"][data-palette="ocean"]{--bg:#07141c;--surface:#0e222f;--surface-soft:#142f40;--line:#234a62;--chip:#12384f;--chip-ink:#7dd3fc}
+html[data-theme="dark"][data-palette="lavender"]{--bg:#120b1c;--surface:#1d132b;--surface-soft:#281a3b;--line:#402a5c;--chip:#351f52;--chip-ink:#e9d5ff}
+html[data-text="lg"]{font-size:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;padding-bottom:84px;
+  background-color:var(--bg);background-image:var(--bg-mesh);background-attachment:fixed;
+  color:var(--ink);
+  font-family:"Plus Jakarta Sans","Noto Sans Tamil","Noto Sans Devanagari",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+  line-height:1.45;transition:background-color .25s ease,color .25s ease;
+}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:999;background:#065f46;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip-link:focus{left:12px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* HERO */
+header{
+  position:relative;overflow:hidden;
+  background:var(--hero-grad);color:#fff;
+  padding:18px max(20px,calc((100% - 1260px)/2)) 22px;
+  box-shadow:0 10px 30px rgba(0,0,0,.24);
+  transition:background .35s ease;
+}
+header::before,header::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(44px);opacity:.4;pointer-events:none;
+  animation:floatGlow 9s ease-in-out infinite alternate;
+}
+header::before{width:290px;height:290px;background:var(--hero-glow-1);top:-115px;right:5%}
+header::after{width:250px;height:250px;background:var(--hero-glow-2);bottom:-125px;left:12%;animation-delay:-4s}
+@keyframes floatGlow{from{transform:translateY(0) scale(1)}to{transform:translateY(16px) scale(1.08)}}
+.header-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+  width:52px;height:52px;border-radius:17px;flex:0 0 auto;
+  background:linear-gradient(135deg,#fef08a,#bbf7d0 55%,#67e8f9);
+  color:#064e3b;display:grid;place-items:center;font-size:27px;
+  box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 2px 4px rgba(255,255,255,.8);
+}
+.brand b{font-size:1.45rem;letter-spacing:-.5px;display:block;line-height:1.1}
+.brand small{display:block;color:rgba(255,255,255,.88);font-size:.72rem;letter-spacing:1.1px;text-transform:uppercase;margin-top:3px;font-weight:600}
+.header-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pill-badge{
+  background:rgba(255,255,255,.17);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.32);border-radius:999px;
+  padding:6px 12px;font-size:.71rem;font-weight:700;letter-spacing:.4px;color:#fff;
+}
+.ctrl-btn{
+  background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.34);
+  border-radius:12px;padding:7px 11px;font-size:.77rem;font-weight:700;cursor:pointer;
+  transition:transform .15s,background .2s;display:inline-flex;align-items:center;gap:5px;font-family:inherit;
+}
+.ctrl-btn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
+
+/* TOOLBAR: LANG + PALETTES */
+.header-bars{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lang-bar,.palette-bar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  background:rgba(0,0,0,.18);backdrop-filter:blur(10px);
+  padding:7px 11px;border-radius:16px;border:1px solid rgba(255,255,255,.2);
+}
+.lang-label{font-size:.73rem;font-weight:700;color:#fef9c3;margin-right:2px}
+.lang-btn{
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;
+  border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:700;cursor:pointer;
+  transition:all .18s ease;font-family:inherit;
+}
+.lang-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
+.lang-btn.active{background:linear-gradient(135deg,#fde047,#86efac);color:#052e16;border-color:transparent;box-shadow:0 4px 14px rgba(253,224,71,.35)}
+.pal-dot{
+  width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.65);cursor:pointer;
+  transition:transform .16s,box-shadow .16s;padding:0;
+}
+.pal-dot:hover{transform:scale(1.14)}
+.pal-dot.active{border-color:#fff;transform:scale(1.18);box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.pal-emerald{background:linear-gradient(135deg,#10b981,#0ea5e9)}
+.pal-sunset{background:linear-gradient(135deg,#ea580c,#eab308)}
+.pal-ocean{background:linear-gradient(135deg,#0284c7,#10b981)}
+.pal-lavender{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+
+/* STICKY QUICK NAV */
+.quick-nav-wrap{
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  border-bottom:1px solid var(--line);
+  padding:9px max(16px,calc((100% - 1260px)/2));
+}
+.quick-nav{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.quick-nav::-webkit-scrollbar{display:none}
+.nav-pill{
+  flex:0 0 auto;text-decoration:none;font-size:.77rem;font-weight:700;
+  padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);transition:all .18s ease;
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit;
+}
+.nav-pill:hover{transform:translateY(-1px);border-color:var(--emerald);color:var(--emerald)}
+.nav-pill.sage-pill{background:var(--sage-grad);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(14,165,233,.28)}
+.nav-pill.sage-pill:hover{color:#fff;filter:brightness(1.06)}
+
+/* MAIN */
+main{max-width:1260px;margin:22px auto 0;padding:0 18px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.welcome h1{
+  margin:0 0 6px;font-size:clamp(1.6rem,3.1vw,2.25rem);letter-spacing:-.8px;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+html[data-theme="dark"] .welcome h1{background:var(--accent-dark-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{margin:0;color:var(--muted);font-size:.94rem;font-weight:500}
+.welcome-right{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.demo-banner{
+  background:linear-gradient(135deg,#fef3c7,#fde68a);color:#78350f;border:1px solid #fcd34d;
+  padding:8px 13px;border-radius:12px;font-size:.71rem;font-weight:800;letter-spacing:.4px;
+}
+
+/* KPI STRIP */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.metric{position:relative;overflow:hidden;border-radius:18px;padding:15px 17px;color:#fff;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.metric:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.metric::after{content:"";position:absolute;right:-18px;bottom:-22px;width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.16)}
+.m-emerald{background:linear-gradient(135deg,#059669,#10b981 55%,#34d399)}
+.m-sky{background:linear-gradient(135deg,#0284c7,#0ea5e9 55%,#22d3ee)}
+.m-amber{background:linear-gradient(135deg,#d97706,#f59e0b 55%,#fbbf24)}
+.m-violet{background:linear-gradient(135deg,#6d28d9,#8b5cf6 55%,#e879f9)}
+.metric span{font-size:.7rem;font-weight:700;opacity:.92;text-transform:uppercase;letter-spacing:.5px}
+.metric strong{display:block;font-size:1.3rem;margin:5px 0 2px;line-height:1.15;position:relative;z-index:1}
+.metric small{font-size:.71rem;opacity:.9;position:relative;z-index:1}
+
+/* SAGE SPOTLIGHT BANNER */
+.sage-hero{
+  margin-bottom:20px;border-radius:22px;padding:18px 22px;color:#fff;
+  background:var(--sage-grad);box-shadow:0 14px 34px rgba(14,165,233,.22);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.sage-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+.sage-hero-left{display:flex;align-items:center;gap:14px;position:relative;z-index:1;flex:1;min-width:240px}
+.sage-avatar-lg{
+  width:56px;height:56px;border-radius:18px;flex:0 0 auto;background:rgba(255,255,255,.22);
+  border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+.sage-hero h3{margin:0 0 3px;font-size:1.12rem;display:flex;align-items:center;gap:7px}
+.sage-hero p{margin:0;font-size:.84rem;opacity:.94}
+.sage-hero-btns{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-cta{
+  border:0;border-radius:12px;padding:10px 15px;font:inherit;font-size:.82rem;font-weight:800;
+  cursor:pointer;transition:transform .16s,filter .16s;display:inline-flex;align-items:center;gap:6px;
+}
+.hero-cta.white{background:#fff;color:#0f172a;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.hero-cta.glass{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.hero-cta:hover{transform:translateY(-2px);filter:brightness(1.04)}
+
+/* GRID & CARDS */
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+.grid-even{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;align-items:start}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s,border-color .3s;
+  scroll-margin-top:78px;
+}
+.card:hover{box-shadow:var(--shadow-hover)}
+.card.spotlight{animation:spotPulse 1.4s ease 2}
+@keyframes spotPulse{
+  0%{box-shadow:0 0 0 0 rgba(14,165,233,.65),var(--shadow)}
+  50%{box-shadow:0 0 0 8px rgba(236,72,153,.28),var(--shadow-hover)}
+  100%{box-shadow:0 0 0 0 rgba(14,165,233,0),var(--shadow)}
+}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
+.c-green::before{background:linear-gradient(90deg,#10b981,#84cc16)}
+.c-sky::before{background:linear-gradient(90deg,#0284c7,#06b6d4,#6366f1)}
+.c-amber::before{background:linear-gradient(90deg,#f59e0b,#f97316,#fb7185)}
+.c-violet::before{background:linear-gradient(90deg,#7c3aed,#d946ef,#ec4899)}
+.c-teal::before{background:linear-gradient(90deg,#0d9488,#0ea5e9)}
+.c-pink::before{background:linear-gradient(90deg,#ec4899,#f43f5e,#f59e0b)}
+.c-indigo::before{background:linear-gradient(90deg,#4f46e5,#06b6d4,#10b981)}
+.c-lime::before{background:linear-gradient(90deg,#65a30d,#10b981,#06b6d4)}
+.c-rainbow::before{background:linear-gradient(90deg,#ec4899,#f59e0b,#10b981,#0ea5e9,#8b5cf6)}
+.full{margin-top:20px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.card h2{font-size:1.12rem;margin:0;display:flex;align-items:center;gap:8px;letter-spacing:-.2px}
+.icon-badge{width:34px;height:34px;border-radius:11px;display:inline-grid;place-items:center;font-size:1.05rem;flex:0 0 auto}
+.ib-green{background:linear-gradient(135deg,#d1fae5,#bef264);color:#065f46}
+.ib-sky{background:linear-gradient(135deg,#e0f2fe,#a5f3fc);color:#075985}
+.ib-amber{background:linear-gradient(135deg,#fef3c7,#fed7aa);color:#92400e}
+.ib-violet{background:linear-gradient(135deg,#ede9fe,#fae8ff);color:#5b21b6}
+.ib-teal{background:linear-gradient(135deg,#ccfbf1,#bae6fd);color:#115e59}
+.ib-pink{background:linear-gradient(135deg,#fce7f3,#ffe4e6);color:#9d174d}
+.ib-indigo{background:linear-gradient(135deg,#e0e7ff,#a7f3d0);color:#3730a3}
+.ib-rainbow{background:linear-gradient(135deg,#fde68a,#fbcfe8,#bae6fd);color:#1e293b}
+.sub{color:var(--muted);font-size:.82rem;margin:3px 0 14px}
+
+/* ALL CROPS EXPLORER */
+.explorer-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:13px}
+.explorer-search{max-width:250px;flex:1;min-width:170px}
+.cat-pills{display:flex;gap:6px;flex-wrap:wrap}
+.cat-pill{
+  border:1.5px solid var(--line);background:var(--surface-soft);color:var(--ink);
+  border-radius:999px;padding:6px 12px;font-size:.75rem;font-weight:700;cursor:pointer;
+  transition:all .16s;font-family:inherit;
+}
+.cat-pill:hover{border-color:var(--emerald);transform:translateY(-1px)}
+.cat-pill.active{background:var(--sage-grad);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(16,185,129,.26)}
+.crop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.crop-tile{
+  border:1.5px solid var(--line);background:var(--surface-soft);border-radius:15px;
+  padding:11px 9px;text-align:center;cursor:pointer;transition:all .18s ease;
+  position:relative;color:var(--ink);font-family:inherit;
+}
+.crop-tile:hover{transform:translateY(-3px);border-color:#10b981;box-shadow:0 8px 18px rgba(16,185,129,.16)}
+.crop-tile.selected{
+  background:linear-gradient(145deg,color-mix(in srgb,#10b981 18%,var(--surface)),color-mix(in srgb,#0ea5e9 14%,var(--surface)));
+  border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.28);
+}
+.crop-tile .c-em{font-size:1.75rem;display:block;margin-bottom:4px}
+.crop-tile .c-name{font-size:.81rem;font-weight:800;display:block;line-height:1.2}
+.crop-tile .c-meta{font-size:.66rem;color:var(--muted);display:block;margin-top:3px;font-weight:600}
+.crop-tile .c-price{font-size:.68rem;font-weight:800;color:#059669;display:inline-block;margin-top:4px;background:var(--chip);padding:2px 7px;border-radius:999px}
+
+/* CROPPING IDEAS STUDIO */
+.idea-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.idea-tab{
+  border:1.5px solid var(--line);background:var(--surface-soft);color:var(--ink);
+  border-radius:12px;padding:8px 13px;font-size:.78rem;font-weight:700;cursor:pointer;
+  transition:all .16s;font-family:inherit;
+}
+.idea-tab.active{background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(236,72,153,.26)}
+.idea-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:13px}
+.idea-card{
+  border:1px solid var(--line);border-radius:16px;padding:15px;
+  background:var(--surface-soft);display:flex;flex-direction:column;gap:8px;
+  transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden;
+}
+.idea-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.idea-card.ic-1{border-left:5px solid #10b981}
+.idea-card.ic-2{border-left:5px solid #0ea5e9}
+.idea-card.ic-3{border-left:5px solid #f59e0b}
+.idea-card.ic-4{border-left:5px solid #ec4899}
+.idea-card.ic-5{border-left:5px solid #8b5cf6}
+.idea-head{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:800}
+.idea-em{font-size:1.35rem}
+.idea-body{font-size:.79rem;color:var(--muted);line-height:1.48;flex:1}
+.idea-tags{display:flex;gap:5px;flex-wrap:wrap}
+.idea-tag{font-size:.66rem;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--chip-ink)}
+.rot-flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:.75rem;font-weight:800;margin:2px 0}
+.rot-node{background:var(--surface);border:1px solid var(--line);padding:4px 8px;border-radius:9px}
+
+/* FORMS */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.78rem;font-weight:700;margin:12px 0 6px;color:var(--ink)}
+select,textarea,input[type="text"],input[type="number"],input[type="search"]{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;
+  font:inherit;font-size:.87rem;background:var(--surface-soft);color:var(--ink);
+  transition:border-color .18s,box-shadow .18s;
+}
+select:focus,textarea:focus,input:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(14,165,233,.18);outline:none}
+textarea{min-height:70px;resize:vertical}
+.sev-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sev-btn{
+  flex:1;min-width:86px;border:1.5px solid var(--line);background:var(--surface-soft);color:var(--ink);
+  border-radius:11px;padding:8px 10px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .16s;font-family:inherit;
+}
+.sev-btn.active[data-sev="mild"]{background:linear-gradient(135deg,#10b981,#84cc16);color:#fff;border-color:transparent}
+.sev-btn.active[data-sev="moderate"]{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border-color:transparent}
+.sev-btn.active[data-sev="severe"]{background:linear-gradient(135deg,#ef4444,#ec4899);color:#fff;border-color:transparent}
+.dropzone{
+  margin-top:12px;border:2px dashed color-mix(in srgb,var(--emerald) 45%,var(--line));
+  border-radius:14px;padding:11px 14px;background:color-mix(in srgb,var(--emerald) 6%,var(--surface));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;cursor:pointer;
+}
+.dropzone:hover,.dropzone.drag{background:color-mix(in srgb,var(--emerald) 13%,var(--surface));border-color:var(--emerald)}
+.dropzone input{display:none}
+.dropzone-info{font-size:.77rem;color:var(--muted)}
+.dropzone-info b{color:var(--ink);display:block}
+.thumb{width:52px;height:52px;border-radius:12px;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15);display:none}
+
+/* BUTTONS */
+button.btn{
+  border:0;border-radius:12px;padding:10px 15px;font:inherit;font-weight:700;font-size:.84rem;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .16s,box-shadow .18s,filter .18s;
+}
+button.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn-green{background:linear-gradient(135deg,#059669,#10b981,#65a30d);color:#fff;box-shadow:0 7px 16px rgba(16,185,129,.28)}
+.btn-sky{background:linear-gradient(135deg,#0284c7,#06b6d4);color:#fff;box-shadow:0 7px 16px rgba(14,165,233,.28)}
+.btn-violet{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;box-shadow:0 7px 16px rgba(139,92,246,.28)}
+.btn-amber{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;box-shadow:0 7px 16px rgba(245,158,11,.28)}
+.btn-soft{background:var(--chip);color:var(--chip-ink);border:1px solid var(--line)}
+.btn-sm{padding:6px 10px;font-size:.73rem;border-radius:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* RESULT */
+.result{
+  display:none;margin-top:16px;border-radius:16px;padding:15px;border:1.5px solid #6ee7b7;
+  background:linear-gradient(145deg,color-mix(in srgb,#10b981 9%,var(--surface)),color-mix(in srgb,#0ea5e9 7%,var(--surface)));
+  animation:popIn .26s ease;
+}
+@keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.result-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:9px}
+.gauge{width:72px;height:72px;flex:0 0 auto;position:relative}
+.gauge svg{transform:rotate(-90deg)}
+.gauge-text{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:.98rem}
+.result h3{margin:0 0 4px;font-size:.98rem}
+.result p,.result li{font-size:.81rem;line-height:1.52}
+.result ul{padding-left:18px;margin:7px 0}
+.pill-status{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:.68rem;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+.st-low{background:#d1fae5;color:#065f46}
+.st-mid{background:#fef3c7;color:#92400e}
+.st-high{background:#ffe4e6;color:#9f1239}
+
+/* WEATHER */
+.scenario-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}
+.sc-btn{border:1.5px solid var(--line);background:var(--surface-soft);color:var(--ink);border-radius:12px;padding:8px 5px;font-size:.7rem;font-weight:700;cursor:pointer;text-align:center;transition:all .16s;font-family:inherit}
+.sc-btn .em{display:block;font-size:1.15rem;margin-bottom:2px}
+.sc-btn.active{background:linear-gradient(135deg,#0284c7,#06b6d4);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(14,165,233,.28)}
+.weather-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.w-tile{border-radius:13px;padding:10px 8px;text-align:center;background:linear-gradient(145deg,color-mix(in srgb,#0ea5e9 10%,var(--surface)),var(--surface-soft));border:1px solid var(--line)}
+.w-tile b{display:block;font-size:1.02rem;margin-top:2px}
+.w-tile span{font-size:.67rem;color:var(--muted);font-weight:600}
+.forecast-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:11px 0}
+.f-day{background:var(--surface-soft);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:.71rem}
+.f-day .f-em{font-size:1.22rem;display:block;margin:2px 0}
+.info-list .info-row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0;font-size:.81rem;gap:10px}
+.info-list .info-row:last-child{border-bottom:0}
+
+/* MARKET */
+.market-list{display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;padding-right:2px}
+.market-item{
+  display:grid;grid-template-columns:1.25fr 1fr auto;align-items:center;gap:10px;
+  padding:9px 11px;border-radius:13px;border:1px solid var(--line);background:var(--surface-soft);cursor:pointer;transition:all .16s;
+}
+.market-item:hover,.market-item.selected{border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 12%,var(--surface))}
+.market-name b{display:block;font-size:.85rem}
+.market-name small{font-size:.68rem;color:var(--muted)}
+.spark{width:72px;height:24px}
+.price-col{text-align:right}
+.price-col b{display:block;font-size:.85rem}
+.trend-up{color:#059669;font-size:.7rem;font-weight:800}
+.trend-down{color:#e11d48;font-size:.7rem;font-weight:800}
+.trend-flat{color:#d97706;font-size:.7rem;font-weight:800}
+.calc-box{
+  margin-top:13px;padding:12px;border-radius:14px;
+  background:linear-gradient(135deg,color-mix(in srgb,#f59e0b 10%,var(--surface)),color-mix(in srgb,#ec4899 6%,var(--surface)));
+  border:1px solid color-mix(in srgb,#f59e0b 35%,var(--line));
+}
+.calc-box h4{margin:0 0 6px;font-size:.85rem}
+.calc-out{margin-top:9px;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:11px;background:var(--surface);border:1px solid var(--line);font-size:.82rem}
+.calc-out strong{font-size:1.08rem;color:#059669}
+
+/* RISK ENGINE */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:11px 0}
+.step{padding:12px 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface-soft)}
+.step.s1{border-top:4px solid #10b981}.step.s2{border-top:4px solid #0ea5e9}.step.s3{border-top:4px solid #ec4899}
+.step b{display:block;font-size:.78rem;margin-bottom:4px}
+.step.s1 b{color:#059669}.step.s2 b{color:#0284c7}.step.s3 b{color:#db2777}
+.step span{font-size:.74rem;color:var(--muted);line-height:1.4;display:block}
+.reasoning-box{margin-top:10px;padding:11px 13px;border-radius:13px;background:color-mix(in srgb,#8b5cf6 9%,var(--surface));border:1px solid color-mix(in srgb,#8b5cf6 30%,var(--line));font-size:.79rem;line-height:1.5}
+.history-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.hist-item{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line);font-size:.78rem}
+
+/* IRRIGATION */
+.water-out{margin-top:13px;border-radius:14px;padding:13px;background:linear-gradient(135deg,color-mix(in srgb,#0ea5e9 10%,var(--surface)),color-mix(in srgb,#14b8a6 10%,var(--surface)));border:1px solid color-mix(in srgb,#14b8a6 38%,var(--line))}
+.water-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
+.ws{background:var(--surface);border-radius:11px;padding:8px;text-align:center;border:1px solid var(--line)}
+.ws b{display:block;font-size:.96rem;color:#0284c7}
+.ws span{font-size:.66rem;color:var(--muted);font-weight:600}
+
+/* TASKS */
+.progress-wrap{margin:8px 0 11px}
+.progress-meta{display:flex;justify-content:space-between;font-size:.73rem;font-weight:700;margin-bottom:4px;color:var(--muted)}
+.progress-track{height:10px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);overflow:hidden}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ec4899,#f59e0b,#10b981);transition:width .35s ease}
+.task-add{display:flex;gap:8px;margin-bottom:9px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.task-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-height:220px;overflow-y:auto}
+.task-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-soft);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:.81rem}
+.task-item label{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;cursor:pointer;flex:1}
+.task-item input[type="checkbox"]{width:16px;height:16px;accent-color:#ec4899;cursor:pointer}
+.task-item.done label span{text-decoration:line-through;color:var(--muted)}
+.del-btn{border:0;background:transparent;color:#f43f5e;cursor:pointer;font-size:.95rem;padding:2px 6px;border-radius:7px}
+
+/* CHAT (INLINE + DRAWER) */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:.73rem;font-weight:700;cursor:pointer;transition:all .16s;font-family:inherit}
+.chip:hover{background:var(--sage-grad);color:#fff;border-color:transparent}
+.chat-box{
+  border:1px solid var(--line);border-radius:15px;padding:12px;background:var(--surface-soft);
+  min-height:115px;max-height:270px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;margin-bottom:11px;
+}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.81rem;line-height:1.5;animation:popIn .2s ease}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg-name{font-size:.66rem;font-weight:800;color:#059669;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.msg-actions{margin-top:6px;display:flex;gap:5px;flex-wrap:wrap}
+.chatline{display:flex;gap:7px;flex-wrap:wrap}
+.chatline input{flex:1;min-width:160px}
+
+/* FLOATING SAGE BOT FAB + DRAWER */
+.sage-fab{
+  position:fixed;right:20px;bottom:20px;z-index:120;
+  border:0;border-radius:999px;padding:10px 18px 10px 11px;
+  background:var(--sage-grad);color:#fff;cursor:pointer;
+  display:flex;align-items:center;gap:9px;font:inherit;font-weight:800;font-size:.86rem;
+  box-shadow:0 12px 30px rgba(14,165,233,.42);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.sage-fab::before{
+  content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(16,185,129,.55);
+  animation:sagePulse 2.4s ease-out infinite;pointer-events:none;
+}
+@keyframes sagePulse{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.18);opacity:0}}
+.sage-fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 36px rgba(139,92,246,.45)}
+.sage-fab-icon{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}
+
+.sage-drawer{
+  position:fixed;right:20px;bottom:82px;width:min(400px,calc(100vw - 28px));max-height:min(610px,calc(100vh - 108px));
+  z-index:130;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--sky) 45%,var(--line));
+  border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  display:none;flex-direction:column;overflow:hidden;
+  animation:drawerUp .24s ease;
+}
+.sage-drawer.open{display:flex}
+@keyframes drawerUp{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sage-d-head{
+  background:var(--sage-grad);color:#fff;padding:13px 15px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.sage-d-id{display:flex;align-items:center;gap:9px}
+.sage-d-id b{display:block;font-size:.95rem;line-height:1.15}
+.sage-d-id small{display:flex;align-items:center;gap:5px;font-size:.69rem;opacity:.92}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.sage-close{border:0;background:rgba(255,255,255,.22);color:#fff;width:30px;height:30px;border-radius:10px;cursor:pointer;font-weight:800}
+.sage-close:hover{background:rgba(255,255,255,.35)}
+.sage-ctx{
+  padding:7px 13px;font-size:.7rem;font-weight:700;color:var(--chip-ink);
+  background:var(--chip);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;
+}
+.tour-strip{
+  padding:9px 12px;border-bottom:1px solid var(--line);background:var(--surface-soft);
+}
+.tour-strip-title{font-size:.7rem;font-weight:800;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.tour-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tour-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;
+  padding:5px 4px;font-size:.66rem;font-weight:700;cursor:pointer;text-align:center;transition:all .15s;font-family:inherit;
+}
+.tour-btn:hover,.tour-btn.active{background:var(--sage-grad);color:#fff;border-color:transparent}
+.sage-d-body{padding:11px;display:flex;flex-direction:column;gap:8px;flex:1;overflow-y:auto;background:var(--surface-soft)}
+.sage-d-foot{padding:10px 11px;border-top:1px solid var(--line);background:var(--surface)}
+
+/* TOAST & FOOTER */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);
+  background:#064e3b;color:#fff;padding:10px 18px;border-radius:999px;font-size:.8rem;font-weight:700;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:220;opacity:0;transition:all .26s ease;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+footer{margin-top:34px;padding:24px 20px 32px;text-align:center;color:var(--muted);font-size:.79rem;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+footer a{color:#059669;font-weight:700;text-decoration:none}
+
+@media(max-width:960px){.metrics{grid-template-columns:repeat(2,1fr)}.grid,.grid-even{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .form-row,.weather-grid,.scenario-tabs,.water-stats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .market-item{grid-template-columns:1fr auto}.spark{display:none}
+  .crop-grid{grid-template-columns:repeat(2,1fr)}
+  .sage-fab span.fab-label{display:none}
+  .sage-fab{padding:11px}
+}
+@media print{
+  .quick-nav-wrap,.header-bars,.header-controls,.actions,.chips,.chatline,.task-add,.del-btn,.toast,.sage-fab,.sage-drawer{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .card{box-shadow:none!important;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content" id="skipLink">Skip to main content</a>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🌱</div>
+        <div>
+          <b>Project Sage</b>
+          <small id="brandTag">Practical intelligence for every farm</small>
+        </div>
+      </div>
+      <div class="header-controls">
+        <span class="pill-badge" id="demoBadge">🏆 HACKATHON UPGRADE · V3.0</span>
+        <button class="ctrl-btn" type="button" onclick="toggleTextSize()" aria-label="Toggle larger text">A / A+</button>
+        <button class="ctrl-btn" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙 <span id="themeLabel">Dark</span></button>
+        <button class="ctrl-btn" type="button" onclick="window.print()" aria-label="Print farm report">🖨️ <span id="printLabel">Print</span></button>
+      </div>
+    </div>
+
+    <div class="header-bars">
+      <div class="lang-bar" role="group" aria-label="Language selector">
+        <span class="lang-label" id="langTitle">🌍 Language:</span>
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">🇬🇧 English</button>
+        <button class="lang-btn" data-lang="ta" onclick="setLang('ta')">🇮🇳 தமிழ்</button>
+        <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">🇮🇳 हिन्दी</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">🇫🇷 Français</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang('es')">🇪🇸 Español</button>
+      </div>
+
+      <div class="palette-bar" role="group" aria-label="Color theme picker">
+        <span class="lang-label" id="palTitle">🎨 Theme:</span>
+        <button class="pal-dot pal-emerald active" data-pal="emerald" onclick="setPalette('emerald')" title="Emerald Meadow" aria-label="Emerald theme"></button>
+        <button class="pal-dot pal-sunset" data-pal="sunset" onclick="setPalette('sunset')" title="Sunset Harvest" aria-label="Sunset theme"></button>
+        <button class="pal-dot pal-ocean" data-pal="ocean" onclick="setPalette('ocean')" title="Ocean Monsoon" aria-label="Ocean theme"></button>
+        <button class="pal-dot pal-lavender" data-pal="lavender" onclick="setPalette('lavender')" title="Lavender Valley" aria-label="Lavender theme"></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="quick-nav-wrap">
+  <nav class="quick-nav" aria-label="Quick sections">
+    <button type="button" class="nav-pill sage-pill" onclick="toggleSage(true)" id="navSage">✨ Meet Sage AI</button>
+    <a class="nav-pill" href="#crops-card" id="navCrops">🌾 All Crops (20)</a>
+    <a class="nav-pill" href="#ideas-card" id="navIdeas">💡 Cropping Ideas</a>
+    <a class="nav-pill" href="#health-card" id="navHealth">🌿 Health Check</a>
+    <a class="nav-pill" href="#weather-card" id="navWeather">⛅ Weather</a>
+    <a class="nav-pill" href="#market-card" id="navMarket">📈 Market</a>
+    <a class="nav-pill" href="#engine-card" id="navEngine">🧠 Risk Engine</a>
+    <a class="nav-pill" href="#irrigation-card" id="navWater">💧 Irrigation</a>
+    <a class="nav-pill" href="#tasks-card" id="navTasks">✅ Tasks</a>
+  </nav>
+</div>
+
+<main id="main-content">
+  <section class="welcome">
+    <div>
+      <h1 id="welcomeTitle">Good morning, Farmer 👋</h1>
+      <p id="welcomeSub">Explore 20 crops, smart cropping ideas, 4 color themes, and your AI guide Sage.</p>
+    </div>
+    <div class="welcome-right">
+      <div class="demo-banner" id="demoBanner">⚠️ DEMO DATA · NOT LIVE FARM ADVICE</div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC KPI STRIP -->
+  <section class="metrics" aria-label="Farm overview metrics">
+    <div class="metric m-emerald">
+      <span id="kpiCropLabel">Selected crop</span>
+      <strong id="kpiCropVal">🍅 Tomato</strong>
+      <small id="kpiCropSub">20 crops available</small>
+    </div>
+    <div class="metric m-sky">
+      <span id="kpiWeatherLabel">Weather risk</span>
+      <strong id="kpiWeatherVal">Moderate</strong>
+      <small id="kpiWeatherSub">29°C · 82% RH</small>
+    </div>
+    <div class="metric m-amber">
+      <span id="kpiMarketLabel">Sample market</span>
+      <strong id="kpiMarketVal">₹2,400</strong>
+      <small id="kpiMarketSub">per quintal (demo)</small>
+    </div>
+    <div class="metric m-violet">
+      <span id="kpiTasksLabel">Farm tasks</span>
+      <strong id="kpiTasksVal">1 / 4</strong>
+      <small id="kpiTasksSub">Completed today</small>
+    </div>
+  </section>
+
+  <!-- MEET SAGE AI GUIDE BANNER -->
+  <section class="sage-hero" aria-label="Sage AI Farm Guide">
+    <div class="sage-hero-left">
+      <div class="sage-avatar-lg" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="19" r="12" fill="#fff" fill-opacity=".95"/>
+          <path d="M18 4C13 4 9 7.5 9 11.5C12.5 11.5 16 10 18 7C20 10 23.5 11.5 27 11.5C27 7.5 23 4 18 4Z" fill="#bbf7d0"/>
+          <circle cx="13.5" cy="18.5" r="2" fill="#065f46"/>
+          <circle cx="22.5" cy="18.5" r="2" fill="#065f46"/>
+          <path d="M13 23.5C14.5 25.5 21.5 25.5 23 23.5" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h3 id="sageBannerTitle">Meet Sage — Your Friendly AI Farm Guide ✨</h3>
+        <p id="sageBannerSub">Sage walks you step-by-step through crops, health checks, weather risks, watering, and profitable cropping ideas in 5 languages!</p>
+      </div>
+    </div>
+    <div class="sage-hero-btns">
+      <button type="button" class="hero-cta white" onclick="startGuidedTour()" id="btnStartTour">🧭 Start Guided Tour</button>
+      <button type="button" class="hero-cta glass" onclick="toggleSage(true)" id="btnOpenSage">💬 Chat with Sage</button>
+    </div>
+  </section>
+
+  <!-- ALL CROPS EXPLORER (20 CROPS) -->
+  <section class="card c-lime" id="crops-card">
+    <div class="card-head">
+      <h2><span class="icon-badge ib-green" aria-hidden="true">🌾</span><span id="cropsTitle">All Crops Explorer</span></h2>
+      <span class="pill-status st-low" id="cropCountBadge">20 Crops</span>
+    </div>
+    <p class="sub" id="cropsSub">Search or filter by category. Tap any crop to sync Health Check, Market, Irrigation, and Sage AI!</p>
+
+    <div class="explorer-toolbar">
+      <div class="cat-pills" id="cropCatPills" role="group" aria-label="Crop categories"></div>
+      <input type="search" class="explorer-search" id="cropSearch" placeholder="Search crops..." oninput="renderCropExplorer()">
+    </div>
+    <div class="crop-grid" id="cropGrid"></div>
+  </section>
+
+  <!-- CROPPING IDEAS STUDIO -->
+  <section class="card c-rainbow full" id="ideas-card">
+    <div class="card-head">
+      <h2><span class="icon-badge ib-rainbow" aria-hidden="true">💡</span><span id="ideasTitle">Smart Cropping Ideas Studio</span></h2>
+    </div>
+    <p class="sub" id="ideasSub">Discover intercropping pairs, crop rotation plans, seasonal calendars, and modern high-value farm ideas.</p>
+
+    <div class="idea-tabs" id="ideaTabs" role="tablist"></div>
+    <div class="idea-grid" id="ideaGrid"></div>
+  </section>
+
+  <!-- CROP HEALTH + WEATHER -->
+  <div class="grid" style="margin-top:20px">
+    <section class="card c-green" id="health-card">
+      <div class="card-head">
+        <h2><span class="icon-badge ib-green" aria-hidden="true">🌿</span><span id="healthTitle">Crop Health Check</span></h2>
+      </div>
+      <p class="sub" id="healthSub">Describe what you observe to get a risk-aware, educational first assessment.</p>
+
+      <div class="form-row">
+        <div>
+          <label for="crop" id="lblCrop">Select your crop</label>
+          <select id="crop" onchange="syncContext()"></select>
+        </div>
+        <div>
+          <label for="symptom" id="lblSymptom">What do you notice?</label>
+          <select id="symptom" onchange="syncEnginePreview()"></select>
+        </div>
+      </div>
+
+      <label id="lblSeverity">Symptom severity</label>
+      <div class="sev-row" role="group" aria-labelledby="lblSeverity">
+        <button type="button" class="sev-btn" data-sev="mild" onclick="setSeverity('mild')" id="sevMild">🟢 Mild</button>
+        <button type="button" class="sev-btn active" data-sev="moderate" onclick="setSeverity('moderate')" id="sevMod">🟠 Moderate</button>
+        <button type="button" class="sev-btn" data-sev="severe" onclick="setSeverity('severe')" id="sevSev">🔴 Severe</button>
+      </div>
+
+      <label for="notes" id="lblNotes">Additional observations (optional)</label>
+      <textarea id="notes" placeholder="Example: lower leaves affected; noticed after a few humid days..."></textarea>
+
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('leafPhoto').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('leafPhoto').click()}" role="button" tabindex="0" aria-label="Upload leaf photo preview">
+        <div class="dropzone-info">
+          <b id="photoTitle">📸 Add a leaf photo preview (demo only)</b>
+          <span id="photoSub">Click or drop an image — stays private on your device.</span>
+        </div>
+        <img id="photoThumb" class="thumb" alt="Uploaded leaf preview">
+        <input type="file" id="leafPhoto" accept="image/*" onchange="handlePhoto(event)">
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-green" type="button" onclick="analyse()" id="btnAnalyse">✨ Analyse crop symptoms →</button>
+        <button class="btn btn-soft" type="button" onclick="resetForm()" id="btnReset">↺ Reset</button>
+      </div>
+      <div class="result" id="cropResult" aria-live="polite"></div>
+    </section>
+
+    <section class="card c-sky" id="weather-card">
+      <div class="card-head">
+        <h2><span class="icon-badge ib-sky" aria-hidden="true">⛅</span><span id="weatherTitle">Weather Context</span></h2>
+      </div>
+      <p class="sub" id="weatherSub">Switch scenarios to see how weather changes the risk signal live.</p>
+
+      <div class="scenario-tabs" role="group" aria-label="Weather scenario">
+        <button type="button" class="sc-btn active" data-sc="humid" onclick="setScenario('humid')"><span class="em">🌦️</span><span id="scHumid">Humid</span></button>
+        <button type="button" class="sc-btn" data-sc="sunny" onclick="setScenario('sunny')"><span class="em">☀️</span><span id="scSunny">Sunny</span></button>
+        <button type="button" class="sc-btn" data-sc="monsoon" onclick="setScenario('monsoon')"><span class="em">🌧️</span><span id="scMonsoon">Monsoon</span></button>
+        <button type="button" class="sc-btn" data-sc="heat" onclick="setScenario('heat')"><span class="em">🔥</span><span id="scHeat">Heatwave</span></button>
+      </div>
+
+      <div class="weather-grid">
+        <div class="w-tile"><span id="wTempLbl">Temp</span><b id="wTemp">29°C</b></div>
+        <div class="w-tile"><span id="wHumLbl">Humidity</span><b id="wHum">82%</b></div>
+        <div class="w-tile"><span id="wRainLbl">Rain</span><b id="wRain">60%</b></div>
+        <div class="w-tile"><span id="wWindLbl">Wind</span><b id="wWind">12 km/h</b></div>
+      </div>
+
+      <div><span class="pill-status st-mid" id="weatherRiskPill">MODERATE RISK</span></div>
+      <p id="weatherNote" style="font-size:.81rem;line-height:1.5;color:var(--muted);margin:10px 0"></p>
+      <div class="forecast-strip" id="forecastStrip"></div>
+      <div class="info-list">
+        <div class="info-row"><span id="wSigLbl">Weather signal</span><b id="wSigVal"></b></div>
+        <div class="info-row"><span id="wChkLbl">Suggested check</span><b id="wChkVal"></b></div>
+        <div class="info-row"><span id="wStatusLbl">Data status</span><b id="wStatusVal"></b></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MARKET + RISK ENGINE -->
+  <div class="grid-even">
+    <section class="card c-amber" id="market-card">
+      <div class="card-head">
+        <h2><span class="icon-badge ib-amber" aria-hidden="true">📈</span><span id="marketTitle">Market Snapshot & Profit Estimator</span></h2>
+      </div>
+      <p class="sub" id="marketSub">All 20 sample crops with sparkline trends. Tap any row to calculate net return.</p>
+      <div class="market-list" id="marketList"></div>
+      <div class="calc-box">
+        <h4 id="calcTitle">🧮 Quick Revenue Estimator</h4>
+        <div class="form-row">
+          <div>
+            <label for="calcQty" style="margin-top:4px" id="lblQty">Harvest (quintals)</label>
+            <input type="number" id="calcQty" min="1" value="10" oninput="updateCalc()">
+          </div>
+          <div>
+            <label for="calcCost" style="margin-top:4px" id="lblCost">Est. costs (₹)</label>
+            <input type="number" id="calcCost" min="0" value="4500" oninput="updateCalc()">
+          </div>
+        </div>
+        <div class="calc-out">
+          <span id="calcNetLbl">Estimated net return (demo)</span>
+          <strong id="calcNetVal">₹19,500</strong>
+        </div>
+      </div>
+      <p id="marketDisclaimer" style="font-size:.71rem;color:var(--muted);margin:10px 0 0"></p>
+    </section>
+
+    <section class="card c-violet" id="engine-card">
+      <div class="card-head">
+        <h2><span class="icon-badge ib-violet" aria-hidden="true">🧠</span><span id="engineTitle">Risk Intelligence Engine</span></h2>
+      </div>
+      <p class="sub" id="engineSub">Connects crop, symptom, severity, and weather signals together.</p>
+      <div class="steps">
+        <div class="step s1"><b id="step1T">01 · Observe</b><span id="step1D"></span></div>
+        <div class="step s2"><b id="step2T">02 · Connect</b><span id="step2D"></span></div>
+        <div class="step s3"><b id="step3T">03 · Act</b><span id="step3D"></span></div>
+      </div>
+      <div class="reasoning-box" id="engineLive"></div>
+      <h3 style="font-size:.88rem;margin:16px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <span id="histTitle">📋 Recent Checks (Saved Locally)</span>
+        <button class="btn btn-soft btn-sm" type="button" onclick="clearHistory()" id="btnClearHist">Clear</button>
+      </h3>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </div>
+
+  <!-- IRRIGATION + TASKS -->
+  <div class="grid-even">
+    <section class="card c-teal" id="irrigation-card">
+      <div class="card-head">
+        <h2><span class="icon-badge ib-teal" aria-hidden="true">💧</span><span id="waterTitle">Smart Irrigation & Soil Guide</span></h2>
+      </div>
+      <p class="sub" id="waterSub">Educational watering planner based on crop, land size, soil type, and weather.</p>
+      <div class="form-row">
+        <div>
+          <label for="landSize" id="lblArea">Farm area (acres)</label>
+          <input type="number" id="landSize" min="0.5" step="0.5" value="2" oninput="updateIrrigation()">
+        </div>
+        <div>
+          <label for="soilType" id="lblSoil">Soil type</label>
+          <select id="soilType" onchange="updateIrrigation()"></select>
+        </div>
+      </div>
+      <div class="water-out" id="waterOut"></div>
+    </section>
+
+    <section class="card c-pink" id="tasks-card">
+      <div class="card-head">
+        <h2><span class="icon-badge ib-pink" aria-hidden="true">✅</span><span id="tasksTitle">Farm Task Planner</span></h2>
+      </div>
+      <p class="sub" id="tasksSub">Track daily field checks — automatically saved in your browser.</p>
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progLabel">Progress</span><span id="progPct">25%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+      </div>
+      <div class="task-add">
+        <input type="text" id="newTaskInput" placeholder="Add a farm task..." onkeydown="if(event.key==='Enter')addTask()">
+        <button class="btn btn-amber btn-sm" type="button" onclick="addTask()" id="btnAddTask">+ Add</button>
+      </div>
+      <div class="filter-row">
+        <button class="chip" type="button" onclick="setTaskFilter('all')" id="fltAll">All</button>
+        <button class="chip" type="button" onclick="setTaskFilter('pending')" id="fltPending">Pending</button>
+        <button class="chip" type="button" onclick="setTaskFilter('done')" id="fltDone">Done</button>
+      </div>
+      <ul class="task-list" id="taskList"></ul>
+    </section>
+  </div>
+
+  <!-- INLINE ASK SAGE SECTION -->
+  <section class="card c-indigo full" id="chat-card">
+    <div class="card-head">
+      <h2><span class="icon-badge ib-indigo" aria-hidden="true">🤖</span><span id="chatTitle">Ask Sage — Your AI Farm Guide</span></h2>
+    </div>
+    <p class="sub" id="chatSub">Sage knows your selected crop, weather, and soil — ask in 5 languages with voice support!</p>
+    <div class="chips" id="quickChips"></div>
+    <div class="chat-box" id="chatBox" aria-live="polite"></div>
+    <div class="chatline">
+      <input type="text" id="question" placeholder="Ask Sage anything about your crop, weather, or cropping ideas..." onkeydown="if(event.key==='Enter')ask('inline')">
+      <button class="btn btn-violet" type="button" onclick="startVoice('inline')" id="btnVoice">🎤 <span id="voiceLbl">Speak</span></button>
+      <button class="btn btn-sky" type="button" onclick="ask('inline')" id="btnAsk">Ask Sage →</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div id="footerLine1">Project Sage · Upgraded Prototype by I S Shathrak Joel · <a href="https://www.linkedin.com/in/shathrak-joel/" target="_blank" rel="noopener">LinkedIn profile</a></div>
+  <div id="footerLine2" style="margin-top:4px">Concept demonstration only. Not a substitute for local agricultural experts or verified live data.</div>
+</footer>
+
+<!-- FLOATING SAGE AI GUIDE BOT -->
+<button type="button" class="sage-fab" id="sageFab" onclick="toggleSage()" aria-label="Open Sage AI Farm Guide">
+  <span class="sage-fab-icon" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="19" r="12" fill="#fff"/>
+      <path d="M18 4C13 4 9 7.5 9 11.5C12.5 11.5 16 10 18 7C20 10 23.5 11.5 27 11.5C27 7.5 23 4 18 4Z" fill="#bbf7d0"/>
+      <circle cx="13.5" cy="18.5" r="2.1" fill="#065f46"/>
+      <circle cx="22.5" cy="18.5" r="2.1" fill="#065f46"/>
+      <path d="M13 23.5C14.5 25.5 21.5 25.5 23 23.5" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="fab-label" id="fabLabel">Ask Sage</span>
+</button>
+
+<aside class="sage-drawer" id="sageDrawer" aria-label="Sage AI Assistant Drawer">
+  <div class="sage-d-head">
+    <div class="sage-d-id">
+      <span style="font-size:1.5rem" aria-hidden="true">🧙‍♂️</span>
+      <div>
+        <b id="sageDrawerName">Sage · AI Guide</b>
+        <small><span class="online-dot"></span><span id="sageStatus">Ready to guide your farm</span></small>
+      </div>
+    </div>
+    <button type="button" class="sage-close" onclick="toggleSage(false)" aria-label="Close Sage">✕</button>
+  </div>
+  <div class="sage-ctx" id="sageCtx"></div>
+  <div class="tour-strip">
+    <div class="tour-strip-title" id="tourTitle">🧭 Guided Tour — Jump & Spotlight</div>
+    <div class="tour-steps">
+      <button type="button" class="tour-btn" onclick="goTourStep(0)" id="tBtn0">1. Crop</button>
+      <button type="button" class="tour-btn" onclick="goTourStep(1)" id="tBtn1">2. Health</button>
+      <button type="button" class="tour-btn" onclick="goTourStep(2)" id="tBtn2">3. Ideas</button>
+      <button type="button" class="tour-btn" onclick="goTourStep(3)" id="tBtn3">4. Profit</button>
+    </div>
+  </div>
+  <div class="sage-d-body" id="sageChatBody" aria-live="polite"></div>
+  <div class="sage-d-foot">
+    <div class="chips" id="sageMiniChips" style="margin-bottom:7px"></div>
+    <div class="chatline">
+      <input type="text" id="sageInput" placeholder="Ask Sage..." onkeydown="if(event.key==='Enter')ask('drawer')">
+      <button class="btn btn-violet btn-sm" type="button" onclick="startVoice('drawer')" aria-label="Voice input for Sage">🎤</button>
+      <button class="btn btn-sky btn-sm" type="button" onclick="ask('drawer')">→</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CROP_META = [
+  { id:'tomato',    em:'🍅', cat:'veg',   season:'all',    price:2400, chg:'+6.2%', dir:'up',   pts:[19,21,20,23,22,25,24], water:18000 },
+  { id:'onion',     em:'🧅', cat:'veg',   season:'rabi',   price:1800, chg:'-2.1%', dir:'down', pts:[22,21,20,19,20,18,18], water:16000 },
+  { id:'chilli',    em:'🌶️', cat:'veg',   season:'kharif', price:6400, chg:'+4.5%', dir:'up',   pts:[56,58,60,59,61,63,64], water:15000 },
+  { id:'potato',    em:'🥔', cat:'veg',   season:'rabi',   price:1550, chg:'+2.4%', dir:'up',   pts:[14,14.5,15,14.8,15.2,15.4,15.5], water:17000 },
+  { id:'brinjal',   em:'🍆', cat:'veg',   season:'all',    price:1950, chg:'+1.2%', dir:'up',   pts:[18,19,18.5,19,19.2,19.5,19.5], water:17500 },
+  { id:'cabbage',   em:'🥬', cat:'veg',   season:'rabi',   price:1300, chg:'-1.5%', dir:'down', pts:[14,13.8,13.5,13.6,13.2,13.1,13], water:16500 },
+  { id:'carrot',    em:'🥕', cat:'veg',   season:'rabi',   price:2100, chg:'+3.1%', dir:'up',   pts:[18,19,19.5,20,20.2,20.8,21], water:14500 },
+  { id:'rice',      em:'🌾', cat:'grain', season:'kharif', price:2200, chg:'+1.8%', dir:'up',   pts:[20,20,21,21,21.5,22,22], water:42000 },
+  { id:'wheat',     em:'🌱', cat:'grain', season:'rabi',   price:2350, chg:'+2.0%', dir:'up',   pts:[22,22.2,22.6,23,23.1,23.3,23.5], water:19000 },
+  { id:'maize',     em:'🌽', cat:'grain', season:'kharif', price:2050, chg:'+0.9%', dir:'up',   pts:[19.5,20,19.8,20.2,20.1,20.4,20.5], water:21000 },
+  { id:'ragi',      em:'🌾', cat:'grain', season:'kharif', price:3600, chg:'+5.4%', dir:'up',   pts:[31,32,33,34,34.8,35.5,36], water:11000 },
+  { id:'groundnut', em:'🥜', cat:'pulse', season:'kharif', price:5200, chg:'0.0%',  dir:'flat', pts:[52,51,53,52,52,51,52], water:14000 },
+  { id:'gram',      em:'🌰', cat:'pulse', season:'rabi',   price:5450, chg:'+2.8%', dir:'up',   pts:[50,51,52,52.5,53,54,54.5], water:10500 },
+  { id:'sunflower', em:'🌻', cat:'pulse', season:'summer', price:5900, chg:'+3.7%', dir:'up',   pts:[54,55,56,56.5,57.5,58.2,59], water:15000 },
+  { id:'banana',    em:'🍌', cat:'fruit', season:'all',    price:1650, chg:'+3.0%', dir:'up',   pts:[14,15,15,15.5,16,16,16.5], water:32000 },
+  { id:'mango',     em:'🥭', cat:'fruit', season:'summer', price:4800, chg:'+7.1%', dir:'up',   pts:[41,42,44,45,46,47,48], water:24000 },
+  { id:'coconut',   em:'🥥', cat:'fruit', season:'all',    price:3100, chg:'+1.5%', dir:'up',   pts:[29,29.5,30,30.2,30.6,30.8,31], water:26000 },
+  { id:'sugarcane', em:'🎋', cat:'cash',  season:'all',    price:340,  chg:'+2.2%', dir:'up',   pts:[310,320,322,330,332,336,340], water:38000 },
+  { id:'cotton',    em:'☁️', cat:'cash',  season:'kharif', price:6800, chg:'-0.8%', dir:'down', pts:[70,69.5,69,68.8,68.5,68.2,68], water:22000 },
+  { id:'turmeric',  em:'🧡', cat:'cash',  season:'kharif', price:8200, chg:'+8.4%', dir:'up',   pts:[71,73,74,76,78,80,82], water:20000 }
+];
+
+const WEATHER_SCENARIOS = {
+  humid:   { temp:29, hum:82, rain:60, wind:12, icons:['🌦️','⛅','🌧️','⛅','☀️'], temps:[29,28,27,30,31], riskScore:22, wFactor:1.1 },
+  sunny:   { temp:30, hum:48, rain:10, wind:9,  icons:['☀️','☀️','⛅','☀️','☀️'], temps:[30,31,29,31,32], riskScore:8,  wFactor:1.0 },
+  monsoon: { temp:25, hum:93, rain:90, wind:22, icons:['🌧️','⛈️','🌧️','🌦️','⛅'], temps:[25,24,25,26,27], riskScore:36, wFactor:0.25 },
+  heat:    { temp:40, hum:28, rain:5,  wind:16, icons:['🔥','☀️','☀️','🔥','⛅'], temps:[40,41,39,40,38], riskScore:34, wFactor:1.45 }
+};
+
+const LANGS = {
+  en: {
+    locale:'en-IN', brandTag:'Practical intelligence for every farm', demoBadge:'🏆 HACKATHON UPGRADE · V3.0',
+    themeDark:'Dark', themeLight:'Light', print:'Print', langTitle:'🌍 Language:', palTitle:'🎨 Theme:',
+    skipLink:'Skip to main content',
+    navSage:'✨ Meet Sage AI', navCrops:'🌾 All Crops (20)', navIdeas:'💡 Cropping Ideas',
+    navHealth:'🌿 Health Check', navWeather:'⛅ Weather', navMarket:'📈 Market',
+    navEngine:'🧠 Risk Engine', navWater:'💧 Irrigation', navTasks:'✅ Tasks',
+    welcomeTitle:'Good morning, Farmer 👋',
+    welcomeSub:'Explore 20 crops, smart cropping ideas, 4 color themes, and your AI guide Sage.',
+    demoBanner:'⚠️ DEMO DATA · NOT LIVE FARM ADVICE',
+    kpiCropLabel:'Selected crop', kpiCropSub:'20 crops available', kpiWeatherLabel:'Weather risk',
+    kpiMarketLabel:'Sample market', kpiMarketSub:'per quintal (demo)', kpiTasksLabel:'Farm tasks', kpiTasksSub:'Completed today',
+    sageBannerTitle:'Meet Sage — Your Friendly AI Farm Guide ✨',
+    sageBannerSub:'Sage walks you step-by-step through crops, health checks, weather risks, watering, and profitable cropping ideas in 5 languages!',
+    btnStartTour:'🧭 Start Guided Tour', btnOpenSage:'💬 Chat with Sage',
+    fabLabel:'Ask Sage', sageDrawerName:'Sage · AI Guide', sageStatus:'Ready to guide your farm',
+    tourTitle:'🧭 Guided Tour — Jump & Spotlight',
+    tBtns:['1. Crop','2. Health','3. Ideas','4. Profit'],
+    cropsTitle:'All Crops Explorer', cropsSub:'Search or filter by category. Tap any crop to sync Health Check, Market, Irrigation, and Sage AI!',
+    cropSearchPh:'Search crops...', countWord:'Crops',
+    cats:{ all:'All (20)', veg:'Vegetables', grain:'Grains & Millets', pulse:'Pulses & Oilseeds', fruit:'Fruits', cash:'Cash & Spices' },
+    seasons:{ all:'All-season', kharif:'Monsoon / Kharif', rabi:'Winter / Rabi', summer:'Summer / Zaid' },
+    ideasTitle:'Smart Cropping Ideas Studio',
+    ideasSub:'Discover intercropping pairs, crop rotation plans, seasonal calendars, and modern high-value farm ideas.',
+    ideaTabs:{ inter:'🤝 Intercropping', rotate:'🔄 Crop Rotation', season:'🌦️ Seasonal Ideas', modern:'🚀 Modern & Profit' },
+    askAboutIdea:'✨ Ask Sage',
+    healthTitle:'Crop Health Check', healthSub:'Describe what you observe to get a risk-aware, educational first assessment.',
+    lblCrop:'Select your crop', lblSymptom:'What do you notice?', lblSeverity:'Symptom severity',
+    sevMild:'🟢 Mild', sevMod:'🟠 Moderate', sevSev:'🔴 Severe',
+    lblNotes:'Additional observations (optional)', notesPh:'Example: lower leaves affected; noticed after humid days...',
+    photoTitle:'📸 Add a leaf photo preview (demo only)', photoSub:'Click or drop an image — stays private on your device.', photoLoaded:'Photo ready:',
+    btnAnalyse:'✨ Analyse crop symptoms →', btnReset:'↺ Reset',
+    weatherTitle:'Weather Context', weatherSub:'Switch scenarios to see how weather changes the risk signal live.',
+    scHumid:'Humid', scSunny:'Sunny', scMonsoon:'Monsoon', scHeat:'Heatwave',
+    wTempLbl:'Temp', wHumLbl:'Humidity', wRainLbl:'Rain', wWindLbl:'Wind',
+    wSigLbl:'Weather signal', wChkLbl:'Suggested check', wStatusLbl:'Data status', wStatusVal:'Illustrative sample',
+    marketTitle:'Market Snapshot & Profit Estimator', marketSub:'All 20 sample crops with sparkline trends. Tap any row to calculate net return.',
+    calcTitle:'🧮 Quick Revenue Estimator', lblQty:'Harvest (quintals)', lblCost:'Est. costs (₹)',
+    calcNetLbl:'Estimated net return (demo)', marketDisclaimer:'Fictional demo prices for hackathon presentation only. Verify real prices locally.',
+    engineTitle:'Risk Intelligence Engine', engineSub:'Connects crop, symptom, severity, and weather signals together.',
+    step1T:'01 · Observe', step1D:'Farmer reports crop, symptom & severity.',
+    step2T:'02 · Connect', step2D:'Fuse with current weather risk signal.',
+    step3T:'03 · Act', step3D:'Offer safe, verifiable field checks.',
+    histTitle:'📋 Recent Checks (Saved Locally)', btnClearHist:'Clear',
+    noHistory:'No checks yet — run a Crop Health Check above to build your log.',
+    waterTitle:'Smart Irrigation & Soil Guide', waterSub:'Educational watering planner based on crop, land size, soil type, and weather.',
+    lblArea:'Farm area (acres)', lblSoil:'Soil type', wsDaily:'Daily est.', wsFreq:'Schedule', wsBest:'Best time',
+    tasksTitle:'Farm Task Planner', tasksSub:'Track daily field checks — automatically saved in your browser.',
+    progLabel:'Progress', newTaskPh:'Add a farm task...', btnAddTask:'+ Add',
+    fltAll:'All', fltPending:'Pending', fltDone:'Done',
+    chatTitle:'Ask Sage — Your AI Farm Guide', chatSub:'Sage knows your selected crop, weather, and soil — ask in 5 languages with voice support!',
+    qPh:'Ask Sage anything about your crop, weather, or cropping ideas...', voiceLbl:'Speak', btnAsk:'Ask Sage →',
+    btnListen:'🔊 Listen', btnCopy:'📋 Copy',
+    copiedToast:'Copied to clipboard!', savedToast:'Assessment saved locally!', resetToast:'Form reset.',
+    cropSelectedToast:'Synced all tools to',
+    voiceUnsupported:'Voice input is not supported in this browser. Please type your question.',
+    voiceListening:'Sage is listening... speak now!', ttsUnsupported:'Read-aloud is not supported in this browser.',
+    footer1:'Project Sage · Upgraded Prototype by I S Shathrak Joel ·',
+    footer2:'Concept demonstration only. Not a substitute for local agricultural experts or verified live data.',
+    riskLow:'LOW RISK', riskMid:'MODERATE RISK', riskHigh:'ELEVATED RISK', verifyBadge:'NEEDS FIELD VERIFICATION',
+    resTitle:'Sage Preliminary Assessment', resObs:'Observation', resNext:'Recommended next checks',
+    resWeather:'Weather connection', resNote:'Your note', resDemo:'Demo logic only — no live AI or image model is connected.',
+    crops:{ tomato:'Tomato', onion:'Onion', chilli:'Chilli', potato:'Potato', brinjal:'Brinjal', cabbage:'Cabbage', carrot:'Carrot', rice:'Rice', wheat:'Wheat', maize:'Maize', ragi:'Ragi (Millet)', groundnut:'Groundnut', gram:'Chickpea / Gram', sunflower:'Sunflower', banana:'Banana', mango:'Mango', coconut:'Coconut', sugarcane:'Sugarcane', cotton:'Cotton', turmeric:'Turmeric' },
+    soils:{ loamy:'Loamy soil', clay:'Clay soil', sandy:'Sandy soil', red:'Red soil' },
+    symptoms:{
+      yellow:{ label:'Yellowing leaves', info:'Can be linked to nutrient imbalance, watering stress, root issues, or disease. Colour alone cannot confirm the cause.' },
+      spots:{ label:'Brown or dark leaf spots', info:'May come from fungal or bacterial issues, environmental stress, or splash injury. Pattern and spread matter.' },
+      curl:{ label:'Leaf curling', info:'Often caused by heat, water stress, sap-sucking pests, or viruses. Inspect tender shoots and undersides.' },
+      wilt:{ label:'Wilting or drooping', info:'May result from heat, dry or waterlogged roots, root damage, or vascular stress.' },
+      stunted:{ label:'Slow or stunted growth', info:'Can reflect nutrition gaps, compacted roots, hidden pests, disease, or weather stress.' }
+    },
+    checks:[
+      'Inspect several plants across the plot to see how symptoms spread.',
+      'Check soil moisture, root-zone drainage, and recent irrigation.',
+      'Look closely at both sides of leaves for pests, eggs, or webbing.',
+      'Take clear daylight photos and consult a local agricultural officer before applying chemicals.'
+    ],
+    scenarios:{
+      humid:{ sig:'Humid conditions', chk:'Leaf underside check', note:'High humidity can favour foliar diseases. Avoid evening overhead watering.', wMsg:'Humid conditions call for disease vigilance — treat as a risk signal, not proof.' },
+      sunny:{ sig:'Clear & balanced', chk:'Soil moisture check', note:'Mild sunny weather supports steady growth. Keep morning irrigation and mulching.', wMsg:'Balanced weather lowers pressure, though water stress and pests still need checks.' },
+      monsoon:{ sig:'Heavy rain & wet leaves', chk:'Drainage & root check', note:'Continuous rain raises waterlogging and fungal risk. Clear field channels.', wMsg:'Heavy monsoon moisture amplifies root and fungal risk — verify drainage immediately.' },
+      heat:{ sig:'Extreme heat stress', chk:'Wilting & mulch check', note:'Strong heat accelerates evaporation. Water early morning and protect seedlings.', wMsg:'High heat worsens wilting and curling — check if plants recover after sunset.' }
+    },
+    days:['Mon','Tue','Wed','Thu','Fri'],
+    waterTips:{ loamy:'Loamy soil retains balanced moisture. Drip or morning furrow irrigation works great.', clay:'Clay holds water longer — let the top layer breathe to prevent waterlogging.', sandy:'Sandy soil drains quickly — split watering into smaller, frequent sessions.', red:'Red soil benefits from organic mulch to slow evaporation during sunny hours.' },
+    freqText:{ high:'Every 1–2 days', mid:'Every 2–3 days', low:'Pause / check drainage' }, bestTime:'6:00 – 8:00 AM',
+    defaultTasks:['Inspect lower leaves of Tomato plot','Check field drainage channels','Compare local mandi prices before harvest','Try companion planting Marigold border'],
+    chips:['Guide me step by step','Suggest cropping ideas','About my selected crop','Best time to water crops?','How to boost profit?'],
+    miniChips:['🧭 Guide me','💡 Ideas','🌿 My crop','💧 Water'],
+    welcomeBot:'Hi! I am **Sage**, your friendly AI farm guide. Ask me about any of the 20 crops, cropping ideas, weather risks, or tap "Start Guided Tour"!',
+    tourMsgs:[
+      'Step 1/4 · **All Crops Explorer**: Pick any of the 20 crops above. Everything on this dashboard updates automatically for your choice!',
+      'Step 2/4 · **Crop Health Check**: Choose the symptom and severity you see, optionally preview a leaf photo, then press Analyse for a risk score.',
+      'Step 3/4 · **Smart Cropping Ideas**: Explore intercropping pairs, crop rotation flows, seasonal picks, and modern profit ideas!',
+      'Step 4/4 · **Market & Profit Estimator**: Tap any crop price row, enter your quintals and costs, and estimate your net return!'
+    ],
+    ideas:{
+      inter:[
+        { em:'🍅🌼', title:'Tomato + Marigold', desc:'Marigold borders help attract beneficial pollinators and divert certain pests away from tomato rows.', tags:['Pest Shield','Extra Flower Income'] },
+        { em:'🌽🌰', title:'Maize + Chickpea', desc:'Deep-rooted maize pairs with nitrogen-fixing pulses to boost soil fertility naturally.', tags:['Soil Health','Dual Harvest'] },
+        { em:'🎋🧅', title:'Sugarcane + Onion', desc:'Short-duration onions grow cleanly between young sugarcane rows for quick early cash flow.', tags:['Early Income','Space Smart'] },
+        { em:'🧡🍌', title:'Turmeric + Banana', desc:'Partial shade from banana leaves protects young turmeric while maximizing vertical land use.', tags:['Shade Synergy','High Value'] }
+      ],
+      rotate:[
+        { em:'🌾', title:'Paddy Soil Booster', flow:['Rice','Chickpea','Sunflower'], desc:'Alternating grain, pulse, and oilseed restores nitrogen and breaks common pest cycles.', tags:['3-Season Plan'] },
+        { em:'☁️', title:'Cotton Recovery Plan', flow:['Cotton','Wheat','Groundnut'], desc:'Following cotton with wheat and groundnut balances root depth and soil nutrients.', tags:['Nutrient Balance'] },
+        { em:'🍅', title:'Vegetable Rotation', flow:['Tomato','Cabbage','Onion'], desc:'Rotating nightshades, brassicas, and bulbs helps reduce recurring soil-borne stress.', tags:['Disease Break'] }
+      ],
+      season:[
+        { em:'🌧️', title:'Monsoon / Kharif Picks', desc:'Rice, Maize, Ragi, Chilli, Cotton, Turmeric, and Groundnut thrive with well-planned drainage.', tags:['Jun–Oct','Drainage Key'] },
+        { em:'❄️', title:'Winter / Rabi Picks', desc:'Wheat, Potato, Onion, Cabbage, Carrot, and Chickpea love cool nights and steady morning moisture.', tags:['Nov–Mar','Cool Season'] },
+        { em:'☀️', title:'Summer / Zaid Picks', desc:'Sunflower, Mango care, and mulched vegetables with drip irrigation resist daytime evaporation.', tags:['Mar–Jun','Mulch + Drip'] }
+      ],
+      modern:[
+        { em:'💧', title:'Drip + Organic Mulching', desc:'Can noticeably cut water waste, suppress weeds, and keep root temperatures cooler in hot weeks.', tags:['Water Saver','Lower Weeds'] },
+        { em:'♻️', title:'Vermicompost Side Income', desc:'Turn crop residue and farm waste into rich organic compost for your fields or local buyers.', tags:['Eco Profit','Zero Waste'] },
+        { em:'📦', title:'Direct Farm Basket', desc:'Bundle seasonal vegetables and millets for local weekly subscribers to reduce middleman margin loss.', tags:['Higher Margin','Local Brand'] },
+        { em:'🐝', title:'Beekeeping + Pollination', desc:'Adding honeybee boxes near sunflower, mango, or vegetables supports pollination plus honey income.', tags:['Yield Boost','Bonus Income'] }
+      ]
+    },
+    botReplies:{
+      guide:'Here is how Sage guides you: 1️⃣ Pick your crop in **All Crops (20)**. 2️⃣ Run **Crop Health Check**. 3️⃣ Check **Weather** & **Irrigation**. 4️⃣ Explore **Cropping Ideas** & **Market Estimator**. Tap the numbered tour buttons above to jump straight there!',
+      ideas:'Great! Check the **Smart Cropping Ideas Studio**: try **Tomato + Marigold** for natural pest diversion, **Sugarcane + Onion** for quick cash flow, **Rice → Chickpea → Sunflower** rotation, or **Drip + Mulching** to save water.',
+      cropInfo:(c,p,w,s)=>`You currently selected **${c}**. Demo market rate: **₹${p}/quintal**. Under **${w}** weather and **${s}**, inspect leaves carefully and keep morning watering balanced. Try tapping **Cropping Ideas** for companion tips!`,
+      humid:'After humid or rainy weather, inspect both sides of leaves for spots, clear drainage channels, improve airflow, and avoid evening overhead watering.',
+      market:'Compare verified prices from nearby markets, check date, crop grade, transport cost, and shelf life before selling. Use the **Quick Revenue Estimator** for sample math.',
+      yellow:'Check whether older or newer leaves turn yellow first, inspect soil moisture and drainage, and review recent fertilizer history before acting.',
+      water:'Early morning (6–8 AM) is usually best for watering because evaporation is lower and leaves dry quickly. Match frequency to your soil type.',
+      pest:'Check leaf undersides and new shoots early morning. Confirm pests before intervening, and ask a local extension officer for safe options.',
+      fallback:'I am **Sage**! Start by telling me your crop, symptom, or ask for **cropping ideas**, **weather tips**, **watering advice**, **market tips**, or **guide me**.'
+    },
+    engineSummary:(c,s,sev,w)=>`<strong>${c}</strong> showing <strong>${s}</strong> (<em>${sev}</em>) linked with <strong>${w}</strong>. Sage combines both signals before suggesting safe checks.`
+  },
+
+  ta: {
+    locale:'ta-IN', brandTag:'ஒவ்வொரு பண்ணைக்கும் எளிய அறிவுசார் வழிகாட்டி', demoBadge:'🏆 ஹேக்கத்தான் மேம்பாடு · V3.0',
+    themeDark:'இருள்', themeLight:'ஒளி', print:'அச்சிடு', langTitle:'🌍 மொழி:', palTitle:'🎨 நிறம்:',
+    skipLink:'முக்கிய உள்ளடக்கத்திற்கு செல்',
+    navSage:'✨ சேஜ் AI', navCrops:'🌾 பயிர்கள் (20)', navIdeas:'💡 சாகுபடி யோசனைகள்',
+    navHealth:'🌿 பயிர் நலம்', navWeather:'⛅ வானிலை', navMarket:'📈 சந்தை',
+    navEngine:'🧠 அபாய இயந்திரம்', navWater:'💧 நீர்ப்பாசனம்', navTasks:'✅ பணிகள்',
+    welcomeTitle:'காலை வணக்கம், விவசாயி 👋',
+    welcomeSub:'20 பயிர்கள், ஸ்மார்ட் சாகுபடி யோசனைகள், 4 வண்ணத் தீம்கள் மற்றும் உங்கள் AI வழிகாட்டி சேஜ்!',
+    demoBanner:'⚠️ மாதிரி தரவு · நேரடி விவசாய ஆலோசனை அல்ல',
+    kpiCropLabel:'தேர்ந்தெடுத்த பயிர்', kpiCropSub:'20 பயிர்கள் உள்ளன', kpiWeatherLabel:'வானிலை அபாயம்',
+    kpiMarketLabel:'மாதிரி சந்தை விலை', kpiMarketSub:'குவிண்டாலுக்கு (மாதிரி)', kpiTasksLabel:'பண்ணைப் பணிகள்', kpiTasksSub:'இன்று முடித்தவை',
+    sageBannerTitle:'சேஜ் (Sage) — உங்கள் AI பண்ணை வழிகாட்டி ✨',
+    sageBannerSub:'பயிர் தேர்வு, நலப் பரிசோதனை, வானிலை, நீர்ப்பாசனம் மற்றும் லாபகரமான சாகுபடி யோசனைகளில் 5 மொழிகளில் சேஜ் உங்களை வழிநடத்தும்!',
+    btnStartTour:'🧭 வழிகாட்டி சுற்றுலா', btnOpenSage:'💬 சேஜுடன் பேசு',
+    fabLabel:'சேஜ் கேள்', sageDrawerName:'சேஜ் · AI வழிகாட்டி', sageStatus:'உதவத் தயாராக உள்ளது',
+    tourTitle:'🧭 வழிகாட்டி — நேராகச் செல்லுங்கள்',
+    tBtns:['1. பயிர்','2. நலம்','3. யோசனை','4. லாபம்'],
+    cropsTitle:'அனைத்து பயிர்கள் (20)', cropsSub:'தேடுங்கள் அல்லது வகை வாரியாக வடிகட்டுங்கள். ஒரு பயிரைத் தொட்டால் அனைத்து கருவிகளும் தானாக மாறும்!',
+    cropSearchPh:'பயிர் தேடு...', countWord:'பயிர்கள்',
+    cats:{ all:'அனைத்தும் (20)', veg:'காய்கறிகள்', grain:'தானியங்கள்', pulse:'பயறு & எண்ணெய்', fruit:'பழங்கள்', cash:'பணப் பயிர் & மசாலா' },
+    seasons:{ all:'ஆண்டு முழுவதும்', kharif:'மழைக்காலம் (காரீப்)', rabi:'குளிர்காலம் (ராபி)', summer:'கோடைக்காலம்' },
+    ideasTitle:'ஸ்மார்ட் சாகுபடி யோசனை மையம்',
+    ideasSub:'ஊடுபயிர், பயிர் சுழற்சி, பருவகால திட்டம் மற்றும் நவீன லாப யோசனைகளைக் கண்டறியுங்கள்.',
+    ideaTabs:{ inter:'🤝 ஊடுபயிர்', rotate:'🔄 பயிர் சுழற்சி', season:'🌦️ பருவகாலம்', modern:'🚀 நவீன யோசனை' },
+    askAboutIdea:'✨ சேஜிடம் கேள்',
+    healthTitle:'பயிர் நலப் பரிசோதனை', healthSub:'நீங்கள் பார்க்கும் அறிகுறிகளை தேர்வு செய்து முதல் கட்ட ஆலோசனை பெறுங்கள்.',
+    lblCrop:'பயிரை தேர்ந்தெடுக்கவும்', lblSymptom:'நீங்கள் என்ன கவனிக்கிறீர்கள்?', lblSeverity:'தீவிரம்',
+    sevMild:'🟢 லேசானது', sevMod:'🟠 நடுத்தரம்', sevSev:'🔴 தீவிரம்',
+    lblNotes:'கூடுதல் குறிப்புகள் (விருப்பம்)', notesPh:'உதாரணம்: ஈரப்பதமான நாட்களுக்குப் பிறகு கீழ் இலைகள் பாதிப்பு...',
+    photoTitle:'📸 இலை புகைப்பட மாதிரி (டெமோ)', photoSub:'படம் உங்கள் சாதனத்திலேயே பாதுகாப்பாக இருக்கும்.', photoLoaded:'புகைப்படம் தயார்:',
+    btnAnalyse:'✨ அறிகுறிகளை பகுப்பாய்வு செய் →', btnReset:'↺ மீட்டமை',
+    weatherTitle:'வானிலை சூழல்', weatherSub:'சூழலை மாற்றி அபாய மாற்றத்தை உடனே பாருங்கள்.',
+    scHumid:'ஈரப்பதம்', scSunny:'வெயில்', scMonsoon:'மழை', scHeat:'வெப்பம்',
+    wTempLbl:'வெப்பம்', wHumLbl:'ஈரப்பதம்', wRainLbl:'மழை', wWindLbl:'காற்று',
+    wSigLbl:'வானிலை சமிக்ஞை', wChkLbl:'பரிந்துரை சோதனை', wStatusLbl:'தரவு நிலை', wStatusVal:'மாதிரி தரவு',
+    marketTitle:'சந்தை நிலை & வருமான கணிப்பான்', marketSub:'20 பயிர்களின் மாதிரி விலைகள். வருமானம் கணக்கிட எதையும் தட்டுங்கள்.',
+    calcTitle:'🧮 விரைவு வருமான கணிப்பான்', lblQty:'அறுவடை (குவிண்டால்)', lblCost:'செலவு (₹)',
+    calcNetLbl:'மதிப்பிடப்பட்ட நிகர வருமானம் (மாதிரி)', marketDisclaimer:'இவை மாதிரி விலைகள் மட்டுமே. உள்ளூர் சந்தையில் சரிபார்க்கவும்.',
+    engineTitle:'அபாய நுண்ணறிவு இயந்திரம்', engineSub:'பயிர், அறிகுறி, தீவிரம் & வானிலையை இணைக்கிறது.',
+    step1T:'01 · கவனி', step1D:'பயிர் & அறிகுறி பதிவு.',
+    step2T:'02 · இணை', step2D:'வானிலை அபாயத்துடன் இணைப்பு.',
+    step3T:'03 · செயல்படு', step3D:'பாதுகாப்பான கள சோதனைகள்.',
+    histTitle:'📋 சமீபத்திய சோதனைகள்', btnClearHist:'அழி', noHistory:'இன்னும் சோதனைகள் இல்லை.',
+    waterTitle:'ஸ்மார்ட் நீர்ப்பாசனம் & மண் வழிகாட்டி', waterSub:'பயிர், நில அளவு, மண் & வானிலை அடிப்படையில்.',
+    lblArea:'நில அளவு (ஏக்கர்)', lblSoil:'மண் வகை', wsDaily:'தினசரி மதிப்பு', wsFreq:'அட்டவணை', wsBest:'சிறந்த நேரம்',
+    tasksTitle:'பண்ணைப் பணி திட்டமிடுபவர்', tasksSub:'உங்கள் உலாவியில் தானாக சேமிக்கப்படும்.',
+    progLabel:'முன்னேற்றம்', newTaskPh:'புதிய பணி சேர்...', btnAddTask:'+ சேர்',
+    fltAll:'அனைத்தும்', fltPending:'நிலுவை', fltDone:'முடிந்தது',
+    chatTitle:'சேஜ் (Sage) AI வழிகாட்டி', chatSub:'நீங்கள் தேர்ந்தெடுத்த பயிர், வானிலை & மண்ணை அறிந்து 5 மொழிகளில் உதவும்!',
+    qPh:'பயிர், வானிலை அல்லது சாகுபடி யோசனைகள் பற்றி கேளுங்கள்...', voiceLbl:'பேசு', btnAsk:'சேஜ் கேள் →',
+    btnListen:'🔊 கேள்', btnCopy:'📋 நகல்',
+    copiedToast:'நகலெடுக்கப்பட்டது!', savedToast:'சேமிக்கப்பட்டது!', resetToast:'மீட்டமைக்கப்பட்டது.',
+    cropSelectedToast:'தேர்ந்தெடுக்கப்பட்டது:',
+    voiceUnsupported:'இந்த உலாவியில் குரல் உள்ளீடு இல்லை.', voiceListening:'சேஜ் கேட்கிறது... பேசுங்கள்!', ttsUnsupported:'குரல் வாசிப்பு ஆதரவு இல்லை.',
+    footer1:'Project Sage · I S Shathrak Joel உருவாக்கிய மேம்படுத்தப்பட்ட மாதிரி ·',
+    footer2:'இது மாதிரி செயல்முறை மட்டுமே. உள்ளூர் வேளாண் நிபுணர்களுக்கு மாற்றல்ல.',
+    riskLow:'குறைந்த அபாயம்', riskMid:'நடுத்தர அபாயம்', riskHigh:'அதிக அபாயம்', verifyBadge:'கள ஆய்வு தேவை',
+    resTitle:'சேஜ் முதல் கட்ட மதிப்பீடு', resObs:'கவனிப்பு', resNext:'அடுத்த சோதனைகள்',
+    resWeather:'வானிலை தொடர்பு', resNote:'உங்கள் குறிப்பு', resDemo:'டெமோ தர்க்கம் மட்டுமே.',
+    crops:{ tomato:'தக்காளி', onion:'வெங்காயம்', chilli:'மிளகாய்', potato:'உருளைக்கிழங்கு', brinjal:'கத்திரிக்காய்', cabbage:'முட்டைக்கோஸ்', carrot:'கேரட்', rice:'நெல்', wheat:'கோதுமை', maize:'மக்காச்சோளம்', ragi:'கேழ்வரகு (ராகி)', groundnut:'நிலக்கடலை', gram:'கொண்டைக்கடலை', sunflower:'சூரியகாந்தி', banana:'வாழை', mango:'மாம்பழம்', coconut:'தேங்காய்', sugarcane:'கரும்பு', cotton:'பருத்தி', turmeric:'மஞ்சள்' },
+    soils:{ loamy:'வண்டல் மண்', clay:'களிமண்', sandy:'மணல் மண்', red:'செம்மண்' },
+    symptoms:{
+      yellow:{ label:'இலைகள் மஞ்சளாதல்', info:'ஊட்டச்சத்து குறைபாடு, நீர் அழுத்தம் அல்லது நோயால் ஏற்படலாம்.' },
+      spots:{ label:'பழுப்பு/கருப்புப் புள்ளிகள்', info:'பூஞ்சை, பாக்டீரியா அல்லது வானிலை அழுத்தமாக இருக்கலாம்.' },
+      curl:{ label:'இலை சுருளுதல்', info:'வெப்பம், நீர் குறைவு, பூச்சி அல்லது வைரஸ் அறிகுறியாக இருக்கலாம்.' },
+      wilt:{ label:'வாடுதல் / தொங்குதல்', info:'வெப்பம், அதிக/குறைந்த நீர் அல்லது வேர் பிரச்சினை.' },
+      stunted:{ label:'மெதுவான வளர்ச்சி', info:'ஊட்டச்சத்து குறைவு, மண் இறுக்கம் அல்லது பூச்சிகள்.' }
+    },
+    checks:['பல செடிகளைப் பார்த்து பரவலை கவனியுங்கள்.','மண் ஈரப்பதம் & வடிகாலை சரிபார்க்கவும்.','இலைகளின் இருபுறமும் பூச்சிகள் உள்ளதா எனப் பாருங்கள்.','புகைப்படம் எடுத்து வேளாண் அதிகாரியிடம் கேளுங்கள்.'],
+    scenarios:{
+      humid:{ sig:'ஈரப்பத நிலை', chk:'இலை அடிப்பகுதி ஆய்வு', note:'அதிக ஈரப்பதம் இலை நோய்களை அதிகரிக்கும்.', wMsg:'ஈரப்பதம் எச்சரிக்கை சமிக்ஞை மட்டுமே.' },
+      sunny:{ sig:'தெளிவு & சமநிலை', chk:'மண் ஈரப்பத சோதனை', note:'மிதமான வெயில் வளர்ச்சிக்கு நல்லது.', wMsg:'அபாயம் குறைவு, தொடர்ந்து கண்காணிக்கவும்.' },
+      monsoon:{ sig:'கனமழை', chk:'வடிகால் ஆய்வு', note:'நீர் தேக்கம் பூஞ்சை அபாயத்தை உயர்த்தும்.', wMsg:'உடனே வடிகாலை சரிபார்க்கவும்.' },
+      heat:{ sig:'கடும் வெப்பம்', chk:'வாடல் & மூடாக்கு', note:'அதிகாலையில் நீர் பாய்ச்சவும்.', wMsg:'மாலையில் செடி மீள்கிறதா எனப் பாருங்கள்.' }
+    },
+    days:['திங்','செவ்','புத','வியா','வெள்'],
+    waterTips:{ loamy:'சொட்டு நீர்ப்பாசனம் சிறந்தது.', clay:'நீர் தேங்காமல் இடைவெளி விடுங்கள்.', sandy:'சிறிய அளவில் அடிக்கடி நீர் பாய்ச்சவும்.', red:'இயற்கை மூடாக்கு ஆவியாதலை குறைக்கும்.' },
+    freqText:{ high:'1–2 நாட்களுக்கு ஒருமுறை', mid:'2–3 நாட்களுக்கு ஒருமுறை', low:'நிறுத்தி / வடிகால் பார்' }, bestTime:'காலை 6:00 – 8:00',
+    defaultTasks:['தக்காளி கீழ் இலைகளை ஆய்வு செய்','வடிகால் வாய்க்கால்களை சுத்தம் செய்','சந்தை விலைகளை ஒப்பிடு','செண்டுமல்லி ஊடுபயிர் திட்டமிடு'],
+    chips:['படிப்படியாக வழிகாட்டு','சாகுபடி யோசனை சொல்','என் பயிர் பற்றி','நீர் பாய்ச்ச சிறந்த நேரம்?','லாபத்தை எப்படி உயர்த்த?'],
+    miniChips:['🧭 வழிகாட்டு','💡 யோசனை','🌿 என் பயிர்','💧 நீர்'],
+    welcomeBot:'வணக்கம்! நான் **சேஜ் (Sage)** — உங்கள் AI பண்ணை வழிகாட்டி. 20 பயிர்கள், ஊடுபயிர், வானிலை அல்லது லாபம் பற்றி எதையும் கேளுங்கள்!',
+    tourMsgs:[
+      'படி 1/4 · **பயிர் தேர்வு**: 20 பயிர்களில் ஒன்றை தேர்ந்தெடுங்கள் — அனைத்தும் தானாக மாறும்!',
+      'படி 2/4 · **நலப் பரிசோதனை**: அறிகுறியையும் தீவிரத்தையும் தேர்ந்து பகுப்பாய்வு செய்யுங்கள்.',
+      'படி 3/4 · **சாகுபடி யோசனைகள்**: ஊடுபயிர், பயிர் சுழற்சி மற்றும் நவீன லாப யோசனைகளைப் பாருங்கள்!',
+      'படி 4/4 · **சந்தை & லாபம்**: விலை வரிசையைத் தட்டி நிகர வருமானத்தைக் கணக்கிடுங்கள்!'
+    ],
+    ideas:{
+      inter:[
+        { em:'🍅🌼', title:'தக்காளி + செண்டுமல்லி', desc:'பூச்சிகளைத் திசை திருப்பவும் மகரந்தச் சேர்க்கைக்கு உதவவும் மலர் வரம்பு.', tags:['பூச்சி பாதுகாப்பு','கூடுதல் வருமானம்'] },
+        { em:'🌽🌰', title:'மக்காச்சோளம் + கொண்டைக்கடலை', desc:'மண்ணில் தழைச்சத்து சேர்க்கும் இரட்டை அறுவடை முறை.', tags:['மண் வளம்','இரட்டை பயன்'] },
+        { em:'🎋🧅', title:'கரும்பு + வெங்காயம்', desc:'இளம் கரும்பு வரிசைகளுக்கு இடையில் விரைவான வருமானம்.', tags:['விரைவு வருமானம்'] },
+        { em:'🧡🍌', title:'மஞ்சள் + வாழை', desc:'வாழை நிழலில் மஞ்சள் நன்கு வளரும், இடப் பயன்பாடு அதிகம்.', tags:['நிழல் நன்மை','அதிக மதிப்பு'] }
+      ],
+      rotate:[
+        { em:'🌾', title:'நெல் மண் மேம்பாடு', flow:['நெல்','கொண்டைக்கடலை','சூரியகாந்தி'], desc:'தானியம், பயறு, எண்ணெய் வித்து சுழற்சி மண் சத்தை மீட்கும்.', tags:['3-பருவ திட்டம்'] },
+        { em:'☁️', title:'பருத்தி சுழற்சி', flow:['பருத்தி','கோதுமை','நிலக்கடலை'], desc:'வேர் ஆழத்தையும் ஊட்டச்சத்தையும் சமநிலைப்படுத்தும்.', tags:['சமநிலை'] },
+        { em:'🍅', title:'காய்கறி சுழற்சி', flow:['தக்காளி','முட்டைக்கோஸ்','வெங்காயம்'], desc:'மண் வழி நோய் அபாயத்தை குறைக்க உதவும்.', tags:['நோய் கட்டுப்பாடு'] }
+      ],
+      season:[
+        { em:'🌧️', title:'மழைக்காலப் பயிர்கள்', desc:'நெல், மக்காச்சோளம், ராகி, மிளகாய், பருத்தி, மஞ்சள், நிலக்கடலை.', tags:['ஜூன்–அக்'] },
+        { em:'❄️', title:'குளிர்காலப் பயிர்கள்', desc:'கோதுமை, உருளைக்கிழங்கு, வெங்காயம், முட்டைக்கோஸ், கேரட், கடலை.', tags:['நவ–மார்'] },
+        { em:'☀️', title:'கோடைப் பயிர்கள்', desc:'சூரியகாந்தி, மாம்பழ பராமரிப்பு மற்றும் சொட்டுநீர் காய்கறிகள்.', tags:['மார்–ஜூன்'] }
+      ],
+      modern:[
+        { em:'💧', title:'சொட்டுநீர் + மூடாக்கு', desc:'நீர் சேமிப்பு மற்றும் களை கட்டுப்பாட்டுக்கு மிகச் சிறந்தது.', tags:['நீர் சேமிப்பு'] },
+        { em:'♻️', title:'மண்புழு உரம்', desc:'பண்ணை கழிவுகளை உயர்தர உரமாக மாற்றி கூடுதல் வருமானம் பெறுங்கள்.', tags:['சுற்றுச்சூழல்'] },
+        { em:'📦', title:'நேரடி விற்பனை கூடை', desc:'இடைத்தரகர் இன்றி நேரடியாக காய்கறி/தானியங்களை விற்பனை செய்யுங்கள்.', tags:['அதிக லாபம்'] },
+        { em:'🐝', title:'தேனீ வளர்ப்பு', desc:'மகரந்தச் சேர்க்கையுடன் தேன் வருமானமும் சேர்த்துப் பெறுங்கள்.', tags:['மகசூல் உயர்வு'] }
+      ]
+    },
+    botReplies:{
+      guide:'சேஜ் வழிகாட்டல்: 1️⃣ **20 பயிர்களில்** ஒன்றை தேர்வு செய். 2️⃣ **நலப் பரிசோதனை** செய். 3️⃣ **வானிலை & நீர்** பார். 4️⃣ **சாகுபடி யோசனைகள் & லாபம்** பார்!',
+      ideas:'சிறந்த யோசனைகள்: **தக்காளி + செண்டுமல்லி**, **கரும்பு + வெங்காயம்**, **நெல் → கடலை → சூரியகாந்தி** சுழற்சி மற்றும் **சொட்டுநீர் + மூடாக்கு**.',
+      cropInfo:(c,p,w,s)=>`நீங்கள் தேர்ந்தெடுத்த பயிர் **${c}**. மாதிரி விலை: **₹${p}/குவிண்டால்**. **${w}** வானிலை & **${s}** சூழலில் காலை நீர்ப்பாசனம் சிறந்தது.`,
+      humid:'ஈரப்பதம் அல்லது மழைக்குப் பிறகு இலைகளின் இருபுறமும் பார்த்து, வடிகாலை சீராக்குங்கள்.',
+      market:'விற்பனைக்கு முன் பல சந்தை விலைகளையும் போக்குவரத்து செலவையும் ஒப்பிடுங்கள்.',
+      yellow:'பழைய/புதிய இலைகள் மஞ்சளாகிறதா & மண் ஈரத்தை முதலில் சரிபார்க்கவும்.',
+      water:'காலை 6–8 மணிக்கு நீர் பாய்ச்சுவது சிறந்தது.',
+      pest:'அதிகாலையில் இலை அடிப்பகுதியை ஆய்வு செய்து வேளாண் அதிகாரியிடம் கேளுங்கள்.',
+      fallback:'நான் **சேஜ்**! உங்கள் பயிர், **யோசனைகள்**, **வானிலை**, **விலை** அல்லது **வழிகாட்டு** என்று கேளுங்கள்.'
+    },
+    engineSummary:(c,s,sev,w)=>`<strong>${c}</strong> பயிரில் <strong>${s}</strong> (<em>${sev}</em>), <strong>${w}</strong> வானிலையுடன் சேஜ் இணைத்துள்ளது.`
+  },
+
+  hi: {
+    locale:'hi-IN', brandTag:'हर खेत के लिए आसान स्मार्ट सलाह', demoBadge:'🏆 हैकाथॉन अपग्रेड · V3.0',
+    themeDark:'डार्क', themeLight:'लाइट', print:'प्रिंट', langTitle:'🌍 भाषा:', palTitle:'🎨 थीम:',
+    skipLink:'मुख्य सामग्री पर जाएं',
+    navSage:'✨ सेज AI', navCrops:'🌾 सभी फसलें (20)', navIdeas:'💡 खेती आइडिया',
+    navHealth:'🌿 फसल जांच', navWeather:'⛅ मौसम', navMarket:'📈 मंडी',
+    navEngine:'🧠 जोखिम इंजन', navWater:'💧 सिंचाई', navTasks:'✅ कार्य',
+    welcomeTitle:'सुप्रभात, किसान भाई 👋',
+    welcomeSub:'20 फसलें, स्मार्ट खेती आइडिया, 4 रंगीन थीम और आपका AI गाइड सेज (Sage)!',
+    demoBanner:'⚠️ डेमो डेटा · लाइव कृषि सलाह नहीं',
+    kpiCropLabel:'चुनी गई फसल', kpiCropSub:'20 फसलें उपलब्ध', kpiWeatherLabel:'मौसम जोखिम',
+    kpiMarketLabel:'मॉडल मंडी भाव', kpiMarketSub:'प्रति क्विंटल (डेमो)', kpiTasksLabel:'खेत के काम', kpiTasksSub:'आज पूरे हुए',
+    sageBannerTitle:'मिलिए सेज (Sage) से — आपका AI खेती गाइड ✨',
+    sageBannerSub:'फसल चयन, स्वास्थ्य जांच, मौसम जोखिम, सिंचाई और मुनाफे वाले खेती आइडिया — 5 भाषाओं में!',
+    btnStartTour:'🧭 गाइडेड टूर शुरू करें', btnOpenSage:'💬 सेज से बात करें',
+    fabLabel:'सेज से पूछें', sageDrawerName:'सेज · AI गाइड', sageStatus:'मदद के लिए तैयार',
+    tourTitle:'🧭 गाइडेड टूर — सीधे जाएं',
+    tBtns:['1. फसल','2. जांच','3. आइडिया','4. मुनाफा'],
+    cropsTitle:'सभी फसलें (20)', cropsSub:'खोजें या श्रेणी से चुनें। किसी भी फसल पर टैप करते ही पूरा डैशबोर्ड अपडेट होगा!',
+    cropSearchPh:'फसल खोजें...', countWord:'फसलें',
+    cats:{ all:'सभी (20)', veg:'सब्जियां', grain:'अनाज व मिलेट्स', pulse:'दलहन व तिलहन', fruit:'फल', cash:'नकदी व मसाले' },
+    seasons:{ all:'पूरे साल', kharif:'मानसून / खरीफ', rabi:'सर्दी / रबी', summer:'गर्मी / जायद' },
+    ideasTitle:'स्मार्ट खेती आइडिया स्टूडियो',
+    ideasSub:'सह-फसल, फसल चक्र, मौसमी कैलेंडर और आधुनिक मुनाफे वाले आइडिया देखें।',
+    ideaTabs:{ inter:'🤝 सह-फसल', rotate:'🔄 फसल चक्र', season:'🌦️ मौसमी खेती', modern:'🚀 आधुनिक आइडिया' },
+    askAboutIdea:'✨ सेज से पूछें',
+    healthTitle:'फसल स्वास्थ्य जांच', healthSub:'लक्षण चुनें और शुरुआती शैक्षणिक सुझाव पाएं।',
+    lblCrop:'फसल चुनें', lblSymptom:'क्या दिख रहा है?', lblSeverity:'गंभीरता',
+    sevMild:'🟢 हल्का', sevMod:'🟠 मध्यम', sevSev:'🔴 गंभीर',
+    lblNotes:'अतिरिक्त जानकारी (वैकल्पिक)', notesPh:'उदाहरण: नमी के बाद निचली पत्तियां पीली हो रही हैं...',
+    photoTitle:'📸 पत्ती की फोटो प्रीव्यू (डेमो)', photoSub:'फोटो आपके डिवाइस पर ही सुरक्षित रहती है।', photoLoaded:'फोटो तैयार:',
+    btnAnalyse:'✨ लक्षणों का विश्लेषण करें →', btnReset:'↺ रीसेट',
+    weatherTitle:'मौसम स्थिति', weatherSub:'परिदृश्य बदलकर देखें कि जोखिम कैसे बदलता है।',
+    scHumid:'नमी', scSunny:'धूप', scMonsoon:'बारिश', scHeat:'गर्मी',
+    wTempLbl:'तापमान', wHumLbl:'नमी', wRainLbl:'बारिश', wWindLbl:'हवा',
+    wSigLbl:'मौसम संकेत', wChkLbl:'सुझाई गई जांच', wStatusLbl:'डेटा स्थिति', wStatusVal:'उदाहरण डेटा',
+    marketTitle:'मंडी भाव और मुनाफा कैलकुलेटर', marketSub:'20 फसलों के डेमो भाव — मुनाफा जोड़ने के लिए टैप करें।',
+    calcTitle:'🧮 त्वरित मुनाफा अनुमान', lblQty:'उपज (क्विंटल)', lblCost:'अनुमानित खर्च (₹)',
+    calcNetLbl:'अनुमानित शुद्ध आय (डेमो)', marketDisclaimer:'ये काल्पनिक डेमो भाव हैं। स्थानीय मंडी में असली भाव जांचें।',
+    engineTitle:'जोखिम इंटेलिजेंस इंजन', engineSub:'फसल, लक्षण, गंभीरता और मौसम संकेतों को जोड़ता है।',
+    step1T:'01 · देखें', step1D:'फसल व लक्षण चुनें।',
+    step2T:'02 · जोड़ें', step2D:'मौसम संकेत से मिलान।',
+    step3T:'03 · कदम उठाएं', step3D:'सुरक्षित फील्ड जांच।',
+    histTitle:'📋 पिछली जांचें', btnClearHist:'साफ़ करें', noHistory:'अभी कोई जांच नहीं।',
+    waterTitle:'स्मार्ट सिंचाई और मिट्टी गाइड', waterSub:'फसल, क्षेत्र, मिट्टी और मौसम के अनुसार पानी योजना।',
+    lblArea:'खेत (एकड़)', lblSoil:'मिट्टी प्रकार', wsDaily:'दैनिक अनुमान', wsFreq:'समय-सारणी', wsBest:'सही समय',
+    tasksTitle:'खेत कार्य प्लानर', tasksSub:'ब्राउज़र में अपने आप सेव रहेगा।',
+    progLabel:'प्रगति', newTaskPh:'नया कार्य जोड़ें...', btnAddTask:'+ जोड़ें',
+    fltAll:'सभी', fltPending:'बाकी', fltDone:'पूरे',
+    chatTitle:'सेज (Sage) AI गाइड से पूछें', chatSub:'सेज आपकी चुनी फसल, मौसम और मिट्टी को समझकर 5 भाषाओं में मदद करता है!',
+    qPh:'फसल, मौसम या खेती आइडिया के बारे में पूछें...', voiceLbl:'बोलें', btnAsk:'सेज से पूछें →',
+    btnListen:'🔊 सुनें', btnCopy:'📋 कॉपी',
+    copiedToast:'कॉपी हो गया!', savedToast:'सेव हो गया!', resetToast:'रीसेट हुआ।',
+    cropSelectedToast:'सभी टूल अपडेट हुए:',
+    voiceUnsupported:'इस ब्राउज़र में वॉइस इनपुट नहीं है।', voiceListening:'सेज सुन रहा है... बोलें!', ttsUnsupported:'ऑडियो समर्थन नहीं है।',
+    footer1:'Project Sage · I S Shathrak Joel द्वारा उन्नत प्रोटोटाइप ·',
+    footer2:'केवल डेमो के लिए। स्थानीय कृषि विशेषज्ञों का विकल्प नहीं।',
+    riskLow:'कम जोखिम', riskMid:'मध्यम जोखिम', riskHigh:'उच्च जोखिम', verifyBadge:'खेत में सत्यापन जरूरी',
+    resTitle:'सेज प्रारंभिक आकलन', resObs:'लक्षण', resNext:'अगले सुरक्षित कदम',
+    resWeather:'मौसम संबंध', resNote:'आपकी टिप्पणी', resDemo:'केवल डेमो लॉजिक।',
+    crops:{ tomato:'टमाटर', onion:'प्याज', chilli:'मिर्च', potato:'आलू', brinjal:'बैंगन', cabbage:'पत्तागोभी', carrot:'गाजर', rice:'धान', wheat:'गेहूं', maize:'मक्का', ragi:'रागी (मिलेट)', groundnut:'मूंगफली', gram:'चना', sunflower:'सूरजमुखी', banana:'केला', mango:'आम', coconut:'नारियल', sugarcane:'गन्ना', cotton:'कपास', turmeric:'हल्दी' },
+    soils:{ loamy:'दोमट मिट्टी', clay:'चिकनी मिट्टी', sandy:'बलुई मिट्टी', red:'लाल मिट्टी' },
+    symptoms:{
+      yellow:{ label:'पत्तियां पीली होना', info:'पोषण कमी, पानी तनाव, जड़ समस्या या रोग हो सकता है।' },
+      spots:{ label:'भूरे/काले धब्बे', info:'फफूंद, बैक्टीरिया या मौसम तनाव से संभव।' },
+      curl:{ label:'पत्तियां मुड़ना', info:'गर्मी, पानी की कमी, कीट या वायरस से हो सकता है।' },
+      wilt:{ label:'मुरझाना / झुकना', info:'गर्मी, सूखा/जलभराव या जड़ समस्या।' },
+      stunted:{ label:'धीमी बढ़वार', info:'पोषण कमी, सख्त मिट्टी या कीट तनाव।' }
+    },
+    checks:['कई पौधों को देखकर फैलाव जांचें।','मिट्टी की नमी व जल निकासी देखें।','पत्ती के दोनों ओर कीट जांचें।','फोटो लेकर कृषि अधिकारी से सलाह लें।'],
+    scenarios:{
+      humid:{ sig:'नमी भरा मौसम', chk:'पत्ती जांच', note:'ज्यादा नमी रोग बढ़ा सकती है।', wMsg:'नमी जोखिम संकेत है, पक्का सबूत नहीं।' },
+      sunny:{ sig:'साफ व संतुलित', chk:'नमी जांच', note:'अच्छी धूप बढ़वार में सहायक।', wMsg:'कम दबाव, फिर भी नियमित जांच करें।' },
+      monsoon:{ sig:'तेज बारिश', chk:'जल निकासी', note:'जलभराव व फफूंद जोखिम बढ़ता है।', wMsg:'नालियां तुरंत साफ करें।' },
+      heat:{ sig:'तेज गर्मी', chk:'मुरझाना व मल्च', note:'सुबह जल्दी सिंचाई करें।', wMsg:'देखें शाम को पौधे संभलते हैं या नहीं।' }
+    },
+    days:['सोम','मंगल','बुध','गुरु','शुक्र'],
+    waterTips:{ loamy:'ड्रिप या सुबह की सिंचाई श्रेष्ठ है।', clay:'जलभराव से बचें।', sandy:'थोड़ा-थोड़ा कर जल्दी पानी दें।', red:'जैविक मल्च से नमी बचाएं।' },
+    freqText:{ high:'हर 1–2 दिन', mid:'हर 2–3 दिन', low:'रोकें / निकासी देखें' }, bestTime:'सुबह 6:00 – 8:00',
+    defaultTasks:['टमाटर की निचली पत्तियां जांचें','जल निकासी साफ करें','मंडी भाव तुलना करें','गेंदे के साथ सह-फसल सोचें'],
+    chips:['कदम-दर-कदम गाइड करो','खेती आइडिया बताओ','मेरी चुनी फसल','सिंचाई का सही समय?','मुनाफा कैसे बढ़ाएं?'],
+    miniChips:['🧭 गाइड','💡 आइडिया','🌿 मेरी फसल','💧 पानी'],
+    welcomeBot:'नमस्ते! मैं **सेज (Sage)** हूं — आपका AI खेती गाइड। 20 फसलों, खेती आइडिया, मौसम या मुनाफे के बारे में कुछ भी पूछें!',
+    tourMsgs:[
+      'स्टेप 1/4 · **सभी फसलें**: 20 में से कोई भी फसल चुनें — पूरा डैशबोर्ड बदल जाएगा!',
+      'स्टेप 2/4 · **स्वास्थ्य जांच**: लक्षण व गंभीरता चुनकर जोखिम स्कोर देखें।',
+      'स्टेप 3/4 · **खेती आइडिया**: सह-फसल, फसल चक्र और आधुनिक तरीके देखें!',
+      'स्टेप 4/4 · **मंडी व मुनाफा**: भाव चुनकर अनुमानित शुद्ध आय निकालें!'
+    ],
+    ideas:{
+      inter:[
+        { em:'🍅🌼', title:'टमाटर + गेंदा', desc:'कीट भगाने व परागण बढ़ाने में मददगार फूल बॉर्डर।', tags:['कीट सुरक्षा','अतिरिक्त आय'] },
+        { em:'🌽🌰', title:'मक्का + चना', desc:'मिट्टी में नाइट्रोजन बढ़ाने वाली दोहरी फसल।', tags:['मिट्टी सेहत'] },
+        { em:'🎋🧅', title:'गन्ना + प्याज', desc:'गन्ने की पंक्तियों के बीच जल्दी कमाई।', tags:['तेज आय'] },
+        { em:'🧡🍌', title:'हल्दी + केला', desc:'केले की छांव में हल्दी की शानदार पैदावार।', tags:['अधिक मूल्य'] }
+      ],
+      rotate:[
+        { em:'🌾', title:'धान सुधार चक्र', flow:['धान','चना','सूरजमुखी'], desc:'नाइट्रोजन संतुलन और कीट चक्र तोड़ने के लिए।', tags:['3-मौसम योजना'] },
+        { em:'☁️', title:'कपास रिकवरी चक्र', flow:['कपास','गेहूं','मूंगफली'], desc:'पोषक तत्व और जड़ गहराई का संतुलन।', tags:['संतुलित मिट्टी'] },
+        { em:'🍅', title:'सब्जी फसल चक्र', flow:['टमाटर','पत्तागोभी','प्याज'], desc:'मिट्टी जनित रोगों को कम करने में मदद।', tags:['रोग रोकथाम'] }
+      ],
+      season:[
+        { em:'🌧️', title:'खरीफ (मानसून)', desc:'धान, मक्का, रागी, मिर्च, कपास, हल्दी और मूंगफली।', tags:['जून–अक्टूबर'] },
+        { em:'❄️', title:'रबी (सर्दी)', desc:'गेहूं, आलू, प्याज, पत्तागोभी, गाजर और चना।', tags:['नवंबर–मार्च'] },
+        { em:'☀️', title:'जायद (गर्मी)', desc:'सूरजमुखी, आम देखभाल और ड्रिप वाली सब्जियां।', tags:['मार्च–जून'] }
+      ],
+      modern:[
+        { em:'💧', title:'ड्रिप + मल्चिंग', desc:'पानी बचता है और खरपतवार कम होते हैं।', tags:['जल बचत'] },
+        { em:'♻️', title:'वर्मीकम्पोस्ट आय', desc:'खेत के कचरे से जैविक खाद बनाकर बेचें।', tags:['अतिरिक्त आय'] },
+        { em:'📦', title:'डायरेक्ट फार्म बॉक्स', desc:'सीधे ग्राहकों को ताजी सब्जियां व मिलेट्स बेचें।', tags:['ज्यादा मुनाफा'] },
+        { em:'🐝', title:'मधुमक्खी पालन', desc:'परागण बढ़ने के साथ शहद से अतिरिक्त कमाई।', tags:['बोनस आय'] }
+      ]
+    },
+    botReplies:{
+      guide:'सेज गाइड: 1️⃣ **20 फसलों** में से चुनें। 2️⃣ **स्वास्थ्य जांच** करें। 3️⃣ **मौसम व सिंचाई** देखें। 4️⃣ **खेती आइडिया व मुनाफा** देखें!',
+      ideas:'ट्राई करें: **टमाटर + गेंदा**, **गन्ना + प्याज**, **धान → चना → सूरजमुखी** चक्र और **ड्रिप + मल्चिंग**।',
+      cropInfo:(c,p,w,s)=>`चुनी गई फसल: **${c}**। डेमो भाव: **₹${p}/क्विंटल**। **${w}** मौसम और **${s}** के अनुसार सुबह सिंचाई बेहतर है।`,
+      humid:'नमी के बाद पत्तियों के दोनों ओर धब्बे जांचें और जल निकासी सुधारें।',
+      market:'बेचने से पहले कई मंडियों के भाव व भाड़ा खर्च की तुलना करें।',
+      yellow:'पुरानी या नई पत्तियों का पीलापन व मिट्टी नमी जांचें।',
+      water:'सुबह 6–8 बजे सिंचाई सबसे अच्छी है।',
+      pest:'सुबह पत्तियों के नीचे देखें और कृषि अधिकारी से सलाह लें।',
+      fallback:'मैं **सेज** हूं! फसल, **खेती आइडिया**, **मौसम**, **मंडी भाव** या **गाइड करो** लिखकर पूछें।'
+    },
+    engineSummary:(c,s,sev,w)=>`<strong>${c}</strong> में <strong>${s}</strong> (<em>${sev}</em>), <strong>${w}</strong> मौसम से जोड़ा गया।`
+  },
+
+  fr: {
+    locale:'fr-FR', brandTag:'Intelligence pratique pour chaque ferme', demoBadge:'🏆 VERSION HACKATHON · V3.0',
+    themeDark:'Sombre', themeLight:'Clair', print:'Imprimer', langTitle:'🌍 Langue :', palTitle:'🎨 Thème :',
+    skipLink:'Aller au contenu principal',
+    navSage:'✨ IA Sage', navCrops:'🌾 Cultures (20)', navIdeas:'💡 Idées',
+    navHealth:'🌿 Santé', navWeather:'⛅ Météo', navMarket:'📈 Marché',
+    navEngine:'🧠 Risque', navWater:'💧 Irrigation', navTasks:'✅ Tâches',
+    welcomeTitle:'Bonjour, Agriculteur 👋',
+    welcomeSub:'Explorez 20 cultures, des idées malines, 4 thèmes couleur et votre guide IA Sage.',
+    demoBanner:'⚠️ DONNÉES DÉMO · PAS DE CONSEIL LIVE',
+    kpiCropLabel:'Culture choisie', kpiCropSub:'20 cultures', kpiWeatherLabel:'Risque météo',
+    kpiMarketLabel:'Marché exemple', kpiMarketSub:'par quintal (démo)', kpiTasksLabel:'Tâches ferme', kpiTasksSub:'Faites aujourd’hui',
+    sageBannerTitle:'Rencontrez Sage — Votre Guide Agricole IA ✨',
+    sageBannerSub:'Sage vous accompagne pas à pas sur les cultures, la santé, la météo, l’eau et les idées rentables en 5 langues !',
+    btnStartTour:'🧭 Visite guidée', btnOpenSage:'💬 Parler à Sage',
+    fabLabel:'Demander à Sage', sageDrawerName:'Sage · Guide IA', sageStatus:'Prêt à vous guider',
+    tourTitle:'🧭 Visite guidée — Aller à',
+    tBtns:['1. Culture','2. Santé','3. Idées','4. Profit'],
+    cropsTitle:'Explorateur (20 Cultures)', cropsSub:'Recherchez ou filtrez par catégorie. Touchez une culture pour synchroniser tout le tableau !',
+    cropSearchPh:'Rechercher...', countWord:'Cultures',
+    cats:{ all:'Toutes (20)', veg:'Légumes', grain:'Céréales', pulse:'Légumineuses', fruit:'Fruits', cash:'Épices & Rente' },
+    seasons:{ all:'Toute saison', kharif:'Mousson', rabi:'Hiver', summer:'Été' },
+    ideasTitle:'Studio d’Idées de Culture',
+    ideasSub:'Cultures associées, rotations, calendrier saisonnier et innovations rentables.',
+    ideaTabs:{ inter:'🤝 Association', rotate:'🔄 Rotation', season:'🌦️ Saisons', modern:'🚀 Idées Modernes' },
+    askAboutIdea:'✨ Demander à Sage',
+    healthTitle:'Bilan Santé des Cultures', healthSub:'Décrivez vos observations pour une première piste éducative.',
+    lblCrop:'Choisir la culture', lblSymptom:'Que remarquez-vous ?', lblSeverity:'Gravité',
+    sevMild:'🟢 Léger', sevMod:'🟠 Modéré', sevSev:'🔴 Sévère',
+    lblNotes:'Notes supplémentaires (optionnel)', notesPh:'Ex. : feuilles basses touchées...',
+    photoTitle:'📸 Aperçu photo de feuille (démo)', photoSub:'Reste privée sur votre appareil.', photoLoaded:'Aperçu prêt :',
+    btnAnalyse:'✨ Analyser →', btnReset:'↺ Réinitialiser',
+    weatherTitle:'Contexte Météo', weatherSub:'Changez de scénario pour voir le risque évoluer.',
+    scHumid:'Humide', scSunny:'Ensoleillé', scMonsoon:'Pluie', scHeat:'Canicule',
+    wTempLbl:'Temp', wHumLbl:'Humidité', wRainLbl:'Pluie', wWindLbl:'Vent',
+    wSigLbl:'Signal météo', wChkLbl:'Contrôle conseillé', wStatusLbl:'Statut', wStatusVal:'Échantillon démo',
+    marketTitle:'Marché & Estimateur de Revenu', marketSub:'Les 20 cultures avec tendances. Touchez une ligne pour estimer.',
+    calcTitle:'🧮 Estimateur Rapide', lblQty:'Récolte (quintaux)', lblCost:'Coûts est. (₹)',
+    calcNetLbl:'Revenu net estimé (démo)', marketDisclaimer:'Prix fictifs de démonstration. Vérifiez localement.',
+    engineTitle:'Moteur d’Intelligence Risque', engineSub:'Croise culture, symptôme, gravité et météo.',
+    step1T:'01 · Observer', step1D:'Signaler culture & symptôme.',
+    step2T:'02 · Connecter', step2D:'Croiser avec la météo.',
+    step3T:'03 · Agir', step3D:'Proposer des contrôles sûrs.',
+    histTitle:'📋 Vérifications Récentes', btnClearHist:'Effacer', noHistory:'Aucune analyse.',
+    waterTitle:'Guide Irrigation & Sol', waterSub:'Plan éducatif selon culture, surface, sol et météo.',
+    lblArea:'Surface (acres)', lblSoil:'Type de sol', wsDaily:'Est./jour', wsFreq:'Fréquence', wsBest:'Meilleur moment',
+    tasksTitle:'Planificateur de Tâches', tasksSub:'Sauvegardé localement.',
+    progLabel:'Progrès', newTaskPh:'Ajouter une tâche...', btnAddTask:'+ Ajouter',
+    fltAll:'Toutes', fltPending:'À faire', fltDone:'Faites',
+    chatTitle:'Demander à Sage (IA)', chatSub:'Sage connaît votre culture, météo et sol — en 5 langues !',
+    qPh:'Posez une question à Sage...', voiceLbl:'Parler', btnAsk:'Demander →',
+    btnListen:'🔊 Écouter', btnCopy:'📋 Copier',
+    copiedToast:'Copié !', savedToast:'Enregistré !', resetToast:'Réinitialisé.',
+    cropSelectedToast:'Outils synchronisés :',
+    voiceUnsupported:'Saisie vocale indisponible.', voiceListening:'Sage écoute... parlez !', ttsUnsupported:'Audio indisponible.',
+    footer1:'Project Sage · Prototype amélioré par I S Shathrak Joel ·',
+    footer2:'Démonstration uniquement. Ne remplace pas un expert local.',
+    riskLow:'RISQUE FAIBLE', riskMid:'RISQUE MODÉRÉ', riskHigh:'RISQUE ÉLEVÉ', verifyBadge:'VÉRIFICATION REQUISE',
+    resTitle:'Évaluation préliminaire Sage', resObs:'Observation', resNext:'Prochaines vérifications',
+    resWeather:'Lien météo', resNote:'Votre note', resDemo:'Logique démo uniquement.',
+    crops:{ tomato:'Tomate', onion:'Oignon', chilli:'Piment', potato:'Pomme de terre', brinjal:'Aubergine', cabbage:'Chou', carrot:'Carotte', rice:'Riz', wheat:'Blé', maize:'Maïs', ragi:'Millet (Ragi)', groundnut:'Arachide', gram:'Pois chiche', sunflower:'Tournesol', banana:'Banane', mango:'Mangue', coconut:'Noix de coco', sugarcane:'Canne à sucre', cotton:'Coton', turmeric:'Curcuma' },
+    soils:{ loamy:'Sol limoneux', clay:'Sol argileux', sandy:'Sol sableux', red:'Sol rouge' },
+    symptoms:{
+      yellow:{ label:'Feuilles jaunissantes', info:'Déséquilibre nutritif, stress hydrique ou maladie.' },
+      spots:{ label:'Taches brunes', info:'Champignons, bactéries ou stress climatique.' },
+      curl:{ label:'Feuilles enroulées', info:'Chaleur, manque d’eau, ravageurs ou virus.' },
+      wilt:{ label:'Flétrissement', info:'Chaleur, sol saturé/sec ou racines.' },
+      stunted:{ label:'Croissance lente', info:'Nutrition, racines ou météo.' }
+    },
+    checks:['Inspectez plusieurs plants.','Vérifiez humidité et drainage.','Regardez sous les feuilles.','Prenez des photos et consultez un expert.'],
+    scenarios:{
+      humid:{ sig:'Humide', chk:'Dessous des feuilles', note:'Évitez d’arroser le feuillage le soir.', wMsg:'Signal de vigilance, pas une preuve.' },
+      sunny:{ sig:'Équilibré', chk:'Humidité du sol', note:'Arrosage matinal conseillé.', wMsg:'Pression réduite, restez attentif.' },
+      monsoon:{ sig:'Forte pluie', chk:'Drainage', note:'Dégagez les rigoles.', wMsg:'Vérifiez le drainage immédiatement.' },
+      heat:{ sig:'Canicule', chk:'Flétrissement', note:'Arrosez tôt et paillez.', wMsg:'Vérifiez la récupération le soir.' }
+    },
+    days:['Lun','Mar','Mer','Jeu','Ven'],
+    waterTips:{ loamy:'Goutte-à-goutte idéal.', clay:'Évitez la stagnation d’eau.', sandy:'Arrosez souvent en petites doses.', red:'Le paillage réduit l’évaporation.' },
+    freqText:{ high:'Tous les 1–2 jours', mid:'Tous les 2–3 jours', low:'Pause / drainage' }, bestTime:'06h00 – 08h00',
+    defaultTasks:['Inspecter les feuilles basses','Vérifier le drainage','Comparer les prix locaux','Prévoir une bordure de soucis'],
+    chips:['Guide-moi étape par étape','Idées de cultures','Ma culture actuelle','Quand arroser ?','Augmenter le profit ?'],
+    miniChips:['🧭 Guide','💡 Idées','🌿 Culture','💧 Eau'],
+    welcomeBot:'Bonjour ! Je suis **Sage**, votre guide IA. Posez vos questions sur les 20 cultures, les idées ou la météo !',
+    tourMsgs:[
+      'Étape 1/4 · **20 Cultures** : Choisissez une culture pour tout synchroniser !',
+      'Étape 2/4 · **Santé** : Sélectionnez symptôme et gravité pour le score de risque.',
+      'Étape 3/4 · **Idées** : Associations, rotations et innovations rentables.',
+      'Étape 4/4 · **Profit** : Calculez votre revenu net estimé.'
+    ],
+    ideas:{
+      inter:[
+        { em:'🍅🌼', title:'Tomate + Œillet d’Inde', desc:'Aide à détourner certains parasites et attire les pollinisateurs.', tags:['Protection','Fleurs'] },
+        { em:'🌽🌰', title:'Maïs + Pois chiche', desc:'Fixe l’azote naturellement tout en doublant la récolte.', tags:['Sol riche'] },
+        { em:'🎋🧅', title:'Canne + Oignon', desc:'Revenu rapide entre les jeunes rangs.', tags:['Trésorerie'] },
+        { em:'🧡🍌', title:'Curcuma + Banane', desc:'L’ombre légère favorise le curcuma.', tags:['Synergie'] }
+      ],
+      rotate:[
+        { em:'🌾', title:'Cycle Céréale', flow:['Riz','Pois chiche','Tournesol'], desc:'Restaure la fertilité et casse les cycles de parasites.', tags:['3 saisons'] },
+        { em:'☁️', title:'Cycle Coton', flow:['Coton','Blé','Arachide'], desc:'Équilibre les nutriments.', tags:['Équilibre'] },
+        { em:'🍅', title:'Cycle Potager', flow:['Tomate','Chou','Oignon'], desc:'Réduit les maladies du sol.', tags:['Prévention'] }
+      ],
+      season:[
+        { em:'🌧️', title:'Saison Mousson', desc:'Riz, maïs, millet, piment, coton, curcuma, arachide.', tags:['Juin–Oct'] },
+        { em:'❄️', title:'Saison Hiver', desc:'Blé, pomme de terre, oignon, chou, carotte, pois chiche.', tags:['Nov–Mar'] },
+        { em:'☀️', title:'Saison Été', desc:'Tournesol, mangue et légumes sous goutte-à-goutte.', tags:['Mar–Juin'] }
+      ],
+      modern:[
+        { em:'💧', title:'Goutte-à-goutte + Paillage', desc:'Économise l’eau et limite les herbes indésirables.', tags:['Éco-eau'] },
+        { em:'♻️', title:'Lombricompost', desc:'Transformez les résidus en engrais vendable.', tags:['Zéro déchet'] },
+        { em:'📦', title:'Paniers Locaux', desc:'Vente directe pour de meilleures marges.', tags:['Marge +'] },
+        { em:'🐝', title:'Apiculture', desc:'Meilleure pollinisation et revenu miel.', tags:['Bonus'] }
+      ]
+    },
+    botReplies:{
+      guide:'Guide Sage : 1️⃣ Choisissez parmi **20 cultures**. 2️⃣ Faites un **Bilan Santé**. 3️⃣ Vérifiez **Météo & Eau**. 4️⃣ Explorez **Idées & Profit**.',
+      ideas:'Essayez **Tomate + Œillet**, **Canne + Oignon**, la rotation **Riz → Pois chiche → Tournesol** ou le **Goutte-à-goutte + Paillage**.',
+      cropInfo:(c,p,w,s)=>`Culture : **${c}**. Prix démo : **₹${p}/quintal**. Météo **${w}** & **${s}** : privilégiez l’arrosage matinal.`,
+      humid:'Inspectez les deux faces des feuilles et améliorez le drainage.',
+      market:'Comparez plusieurs marchés avant de vendre.',
+      yellow:'Observez quelles feuilles jaunissent et contrôlez l’humidité.',
+      water:'Arrosez idéalement entre 6h et 8h.',
+      pest:'Inspectez le revers des feuilles le matin.',
+      fallback:'Je suis **Sage** ! Demandez un **guide**, des **idées**, la **météo**, les **prix** ou votre **culture**.'
+    },
+    engineSummary:(c,s,sev,w)=>`<strong>${c}</strong> (${s}, <em>${sev}</em>) croisé avec <strong>${w}</strong> par Sage.`
+  },
+
+  es: {
+    locale:'es-ES', brandTag:'Inteligencia práctica para cada finca', demoBadge:'🏆 VERSIÓN HACKATHON · V3.0',
+    themeDark:'Oscuro', themeLight:'Claro', print:'Imprimir', langTitle:'🌍 Idioma:', palTitle:'🎨 Tema:',
+    skipLink:'Saltar al contenido principal',
+    navSage:'✨ IA Sage', navCrops:'🌾 Cultivos (20)', navIdeas:'💡 Ideas',
+    navHealth:'🌿 Salud', navWeather:'⛅ Clima', navMarket:'📈 Mercado',
+    navEngine:'🧠 Riesgo', navWater:'💧 Riego', navTasks:'✅ Tareas',
+    welcomeTitle:'Buenos días, Agricultor 👋',
+    welcomeSub:'Explora 20 cultivos, ideas de siembra, 4 temas de color y tu guía IA Sage.',
+    demoBanner:'⚠️ DATOS DEMO · NO ES ASESORÍA REAL',
+    kpiCropLabel:'Cultivo elegido', kpiCropSub:'20 cultivos', kpiWeatherLabel:'Riesgo climático',
+    kpiMarketLabel:'Mercado ejemplo', kpiMarketSub:'por quintal (demo)', kpiTasksLabel:'Tareas', kpiTasksSub:'Completadas hoy',
+    sageBannerTitle:'Conoce a Sage — Tu Guía Agrícola IA ✨',
+    sageBannerSub:'¡Sage te guía paso a paso por cultivos, salud, clima, riego e ideas rentables en 5 idiomas!',
+    btnStartTour:'🧭 Tour guiado', btnOpenSage:'💬 Hablar con Sage',
+    fabLabel:'Pregunta a Sage', sageDrawerName:'Sage · Guía IA', sageStatus:'Listo para ayudarte',
+    tourTitle:'🧭 Tour guiado — Ir a',
+    tBtns:['1. Cultivo','2. Salud','3. Ideas','4. Ganancia'],
+    cropsTitle:'Explorador de Cultivos (20)', cropsSub:'Busca o filtra por categoría. ¡Toca cualquier cultivo para sincronizar todo!',
+    cropSearchPh:'Buscar cultivos...', countWord:'Cultivos',
+    cats:{ all:'Todos (20)', veg:'Hortalizas', grain:'Granos', pulse:'Legumbres', fruit:'Frutas', cash:'Especias y Venta' },
+    seasons:{ all:'Todo el año', kharif:'Monzón', rabi:'Invierno', summer:'Verano' },
+    ideasTitle:'Estudio de Ideas de Cultivo',
+    ideasSub:'Asociaciones, rotaciones, calendario estacional e ideas modernas rentables.',
+    ideaTabs:{ inter:'🤝 Asociación', rotate:'🔄 Rotación', season:'🌦️ Temporadas', modern:'🚀 Ideas Modernas' },
+    askAboutIdea:'✨ Preguntar a Sage',
+    healthTitle:'Chequeo de Salud', healthSub:'Describe lo que observas para una guía educativa inicial.',
+    lblCrop:'Selecciona tu cultivo', lblSymptom:'¿Qué notas?', lblSeverity:'Severidad',
+    sevMild:'🟢 Leve', sevMod:'🟠 Moderado', sevSev:'🔴 Grave',
+    lblNotes:'Notas (opcional)', notesPh:'Ej.: hojas bajas afectadas...',
+    photoTitle:'📸 Vista previa de foto (demo)', photoSub:'Permanece privada en tu dispositivo.', photoLoaded:'Lista:',
+    btnAnalyse:'✨ Analizar →', btnReset:'↺ Reiniciar',
+    weatherTitle:'Contexto Climático', weatherSub:'Cambia escenarios para ver cómo varía el riesgo.',
+    scHumid:'Húmedo', scSunny:'Soleado', scMonsoon:'Lluvia', scHeat:'Calor',
+    wTempLbl:'Temp', wHumLbl:'Humedad', wRainLbl:'Lluvia', wWindLbl:'Viento',
+    wSigLbl:'Señal', wChkLbl:'Chequeo', wStatusLbl:'Estado', wStatusVal:'Muestra demo',
+    marketTitle:'Mercado y Ganancias', marketSub:'Los 20 cultivos con tendencias. Toca para calcular.',
+    calcTitle:'🧮 Estimador Rápido', lblQty:'Cosecha (quintales)', lblCost:'Costos est. (₹)',
+    calcNetLbl:'Ingreso neto estimado (demo)', marketDisclaimer:'Precios ficticios solo para demo.',
+    engineTitle:'Motor de Riesgo', engineSub:'Conecta cultivo, síntoma, severidad y clima.',
+    step1T:'01 · Observar', step1D:'Reportar síntomas.',
+    step2T:'02 · Conectar', step2D:'Unir con clima.',
+    step3T:'03 · Actuar', step3D:'Pasos seguros.',
+    histTitle:'📋 Chequeos Recientes', btnClearHist:'Limpiar', noHistory:'Sin chequeos aún.',
+    waterTitle:'Guía de Riego y Suelo', waterSub:'Plan educativo por cultivo, área, suelo y clima.',
+    lblArea:'Área (acres)', lblSoil:'Suelo', wsDaily:'Est./día', wsFreq:'Frecuencia', wsBest:'Mejor hora',
+    tasksTitle:'Planificador de Tareas', tasksSub:'Guardado en tu navegador.',
+    progLabel:'Progreso', newTaskPh:'Agregar tarea...', btnAddTask:'+ Agregar',
+    fltAll:'Todas', fltPending:'Pendientes', fltDone:'Hechas',
+    chatTitle:'Pregunta a Sage (IA)', chatSub:'¡Sage conoce tu cultivo, clima y suelo en 5 idiomas!',
+    qPh:'Pregunta a Sage...', voiceLbl:'Hablar', btnAsk:'Preguntar →',
+    btnListen:'🔊 Escuchar', btnCopy:'📋 Copiar',
+    copiedToast:'¡Copiado!', savedToast:'¡Guardado!', resetToast:'Reiniciado.',
+    cropSelectedToast:'Herramientas sincronizadas:',
+    voiceUnsupported:'Sin entrada de voz.', voiceListening:'¡Sage escucha... habla!', ttsUnsupported:'Sin lectura en voz alta.',
+    footer1:'Project Sage · Prototipo mejorado por I S Shathrak Joel ·',
+    footer2:'Solo demostración. No sustituye a expertos locales.',
+    riskLow:'RIESGO BAJO', riskMid:'RIESGO MODERADO', riskHigh:'RIESGO ALTO', verifyBadge:'VERIFICACIÓN REQUERIDA',
+    resTitle:'Evaluación preliminar Sage', resObs:'Observación', resNext:'Próximos pasos',
+    resWeather:'Relación climática', resNote:'Tu nota', resDemo:'Solo lógica demo.',
+    crops:{ tomato:'Tomate', onion:'Cebolla', chilli:'Chile', potato:'Papa', brinjal:'Berenjena', cabbage:'Repollo', carrot:'Zanahoria', rice:'Arroz', wheat:'Trigo', maize:'Maíz', ragi:'Mijo (Ragi)', groundnut:'Maní', gram:'Garbanzo', sunflower:'Girasol', banana:'Plátano', mango:'Mango', coconut:'Coco', sugarcane:'Caña de azúcar', cotton:'Algodón', turmeric:'Cúrcuma' },
+    soils:{ loamy:'Suelo franco', clay:'Suelo arcilloso', sandy:'Suelo arenoso', red:'Suelo rojo' },
+    symptoms:{
+      yellow:{ label:'Hojas amarillentas', info:'Nutrientes, agua, raíces o enfermedad.' },
+      spots:{ label:'Manchas marrones', info:'Hongos, bacterias o estrés.' },
+      curl:{ label:'Hojas enrolladas', info:'Calor, falta de agua, plagas o virus.' },
+      wilt:{ label:'Marchitez', info:'Calor, encharcamiento o raíces.' },
+      stunted:{ label:'Crecimiento lento', info:'Nutrición, raíces o clima.' }
+    },
+    checks:['Revisa varias plantas.','Comprueba humedad y drenaje.','Inspecciona el envés de hojas.','Toma fotos y consulta a un técnico.'],
+    scenarios:{
+      humid:{ sig:'Húmedo', chk:'Revisar envés', note:'Evita mojar hojas por la tarde.', wMsg:'Alerta preventiva, no confirmación.' },
+      sunny:{ sig:'Equilibrado', chk:'Humedad suelo', note:'Mantén riego matinal.', wMsg:'Riesgo menor, sigue vigilando.' },
+      monsoon:{ sig:'Lluvia intensa', chk:'Drenaje', note:'Limpia canales.', wMsg:'Revisa el drenaje de inmediato.' },
+      heat:{ sig:'Calor extremo', chk:'Marchitez', note:'Riega temprano y usa acolchado.', wMsg:'Verifica si se recuperan al anochecer.' }
+    },
+    days:['Lun','Mar','Mié','Jue','Vie'],
+    waterTips:{ loamy:'El goteo matinal es ideal.', clay:'Evita encharcar raíces.', sandy:'Riega poco pero seguido.', red:'El acolchado reduce evaporación.' },
+    freqText:{ high:'Cada 1–2 días', mid:'Cada 2–3 días', low:'Pausar / drenar' }, bestTime:'06:00 – 08:00',
+    defaultTasks:['Revisar hojas bajas','Limpiar drenajes','Comparar precios locales','Planear borde de caléndula'],
+    chips:['Guíame paso a paso','Ideas de cultivo','Mi cultivo actual','¿Cuándo regar?','¿Más ganancias?'],
+    miniChips:['🧭 Guía','💡 Ideas','🌿 Cultivo','💧 Riego'],
+    welcomeBot:'¡Hola! Soy **Sage**, tu guía IA. ¡Pregunta sobre los 20 cultivos, ideas, clima o ganancias!',
+    tourMsgs:[
+      'Paso 1/4 · **20 Cultivos**: ¡Elige cualquiera para sincronizar todo!',
+      'Paso 2/4 · **Salud**: Selecciona síntoma y severidad para el puntaje.',
+      'Paso 3/4 · **Ideas**: Asociaciones, rotaciones e ideas modernas.',
+      'Paso 4/4 · **Ganancia**: Calcula tu ingreso neto estimado.'
+    ],
+    ideas:{
+      inter:[
+        { em:'🍅🌼', title:'Tomate + Caléndula', desc:'Ayuda a desviar plagas y atrae polinizadores.', tags:['Protección','Flores'] },
+        { em:'🌽🌰', title:'Maíz + Garbanzo', desc:'Fija nitrógeno y suma doble cosecha.', tags:['Suelo sano'] },
+        { em:'🎋🧅', title:'Caña + Cebolla', desc:'Ingresos rápidos entre surcos jóvenes.', tags:['Ingreso rápido'] },
+        { em:'🧡🍌', title:'Cúrcuma + Plátano', desc:'La sombra protege la cúrcuma joven.', tags:['Sinergia'] }
+      ],
+      rotate:[
+        { em:'🌾', title:'Ciclo Cereal', flow:['Arroz','Garbanzo','Girasol'], desc:'Recupera nutrientes y corta plagas.', tags:['3 ciclos'] },
+        { em:'☁️', title:'Ciclo Algodón', flow:['Algodón','Trigo','Maní'], desc:'Equilibra la profundidad radicular.', tags:['Equilibrio'] },
+        { em:'🍅', title:'Ciclo Hortalizas', flow:['Tomate','Repollo','Cebolla'], desc:'Reduce enfermedades del suelo.', tags:['Prevención'] }
+      ],
+      season:[
+        { em:'🌧️', title:'Monzón', desc:'Arroz, maíz, mijo, chile, algodón, cúrcuma, maní.', tags:['Jun–Oct'] },
+        { em:'❄️', title:'Invierno', desc:'Trigo, papa, cebolla, repollo, zanahoria, garbanzo.', tags:['Nov–Mar'] },
+        { em:'☀️', title:'Verano', desc:'Girasol, mango y hortalizas con goteo.', tags:['Mar–Jun'] }
+      ],
+      modern:[
+        { em:'💧', title:'Goteo + Acolchado', desc:'Ahorra agua y reduce malezas.', tags:['Ahorro'] },
+        { em:'♻️', title:'Lombricomposta', desc:'Convierte residuos en abono vendible.', tags:['Cero residuos'] },
+        { em:'📦', title:'Canasta Directa', desc:'Vende directo a familias locales.', tags:['Mayor margen'] },
+        { em:'🐝', title:'Apicultura', desc:'Polinización extra + ingresos de miel.', tags:['Extra'] }
+      ]
+    },
+    botReplies:{
+      guide:'Guía Sage: 1️⃣ Elige de **20 cultivos**. 2️⃣ Haz un **Chequeo**. 3️⃣ Revisa **Clima y Riego**. 4️⃣ Explora **Ideas y Ganancias**.',
+      ideas:'Prueba **Tomate + Caléndula**, **Caña + Cebolla**, rotación **Arroz → Garbanzo → Girasol** o **Goteo + Acolchado**.',
+      cropInfo:(c,p,w,s)=>`Cultivo: **${c}**. Precio demo: **₹${p}/quintal**. Clima **${w}** y **${s}**: riego matinal sugerido.`,
+      humid:'Revisa ambos lados de las hojas y mejora el drenaje.',
+      market:'Compara precios en varios mercados antes de vender.',
+      yellow:'Revisa qué hojas amarillean y la humedad del suelo.',
+      water:'Mejor regar entre 6 y 8 AM.',
+      pest:'Inspecciona el envés por la mañana.',
+      fallback:'¡Soy **Sage**! Pregúntame por **guía**, **ideas**, **clima**, **precios** o tu **cultivo**.'
+    },
+    engineSummary:(c,s,sev,w)=>`<strong>${c}</strong> (${s}, <em>${sev}</em>) unido a <strong>${w}</strong> por Sage.`
+  }
+};
+
+// State
+let state = {
+  lang: safeGet('fs_lang', 'en'),
+  theme: safeGet('fs_theme', 'light'),
+  palette: safeGet('fs_palette', 'emerald'),
+  text: safeGet('fs_text', 'md'),
+  crop: 'tomato',
+  cropCat: 'all',
+  ideaTab: 'inter',
+  severity: 'moderate',
+  scenario: 'humid',
+  marketCrop: 'tomato',
+  taskFilter: 'all',
+  history: safeGetJSON('fs_history', []),
+  tasks: safeGetJSON('fs_tasks', null),
+  chat: [],
+  photoName: ''
+};
+
+function safeGet(k,d){ try{ return localStorage.getItem(k) || d; }catch{ return d; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, v); }catch{} }
+function safeGetJSON(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch{ return d; } }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtSage(s){ return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+function t(){ return LANGS[state.lang] || LANGS.en; }
+function metaOf(id){ return CROP_META.find(c => c.id === id) || CROP_META[0]; }
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+if (!state.tasks) state.tasks = t().defaultTasks.map((text, i) => ({ id:'d'+i, text, done: i === 2 }));
+document.documentElement.setAttribute('data-theme', state.theme);
+document.documentElement.setAttribute('data-palette', state.palette);
+document.documentElement.setAttribute('data-text', state.text);
+
+function setLang(code){
+  if (!LANGS[code]) return;
+  state.lang = code; safeSet('fs_lang', code); document.documentElement.lang = code;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === code));
+  applyTranslations();
+}
+function setPalette(pal){
+  state.palette = pal; safeSet('fs_palette', pal);
+  document.documentElement.setAttribute('data-palette', pal);
+  document.querySelectorAll('.pal-dot').forEach(d => d.classList.toggle('active', d.dataset.pal === pal));
+}
+function toggleTheme(){
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  safeSet('fs_theme', state.theme);
+  document.documentElement.setAttribute('data-theme', state.theme);
+  updateThemeButton();
+}
+function updateThemeButton(){
+  const tr = t();
+  document.getElementById('themeToggle').innerHTML = (state.theme === 'dark' ? '☀️ ' : '🌙 ') + `<span id="themeLabel">${state.theme === 'dark' ? tr.themeLight : tr.themeDark}</span>`;
+}
+function toggleTextSize(){
+  state.text = state.text === 'lg' ? 'md' : 'lg';
+  safeSet('fs_text', state.text);
+  document.documentElement.setAttribute('data-text', state.text);
+}
+
+function populateSelects(){
+  const tr = t();
+  const cropSel = document.getElementById('crop');
+  const groups = ['veg','grain','pulse','fruit','cash'];
+  cropSel.innerHTML = groups.map(g => {
+    const items = CROP_META.filter(c => c.cat === g).map(c => `<option value="${c.id}">${c.em} ${tr.crops[c.id]}</option>`).join('');
+    return `<optgroup label="${tr.cats[g]}">${items}</optgroup>`;
+  }).join('');
+  cropSel.value = state.crop;
+
+  const symSel = document.getElementById('symptom');
+  const prevSym = symSel.value || 'yellow';
+  symSel.innerHTML = Object.keys(tr.symptoms).map(k => `<option value="${k}">${tr.symptoms[k].label}</option>`).join('');
+  symSel.value = tr.symptoms[prevSym] ? prevSym : 'yellow';
+
+  const soilSel = document.getElementById('soilType');
+  const prevSoil = soilSel.value || 'loamy';
+  soilSel.innerHTML = Object.keys(tr.soils).map(k => `<option value="${k}">${tr.soils[k]}</option>`).join('');
+  soilSel.value = tr.soils[prevSoil] ? prevSoil : 'loamy';
+}
+
+function applyTranslations(){
+  const tr = t();
+  const map = {
+    skipLink:'skipLink', brandTag:'brandTag', demoBadge:'demoBadge', printLabel:'print',
+    langTitle:'langTitle', palTitle:'palTitle',
+    navSage:'navSage', navCrops:'navCrops', navIdeas:'navIdeas', navHealth:'navHealth',
+    navWeather:'navWeather', navMarket:'navMarket', navEngine:'navEngine', navWater:'navWater', navTasks:'navTasks',
+    welcomeTitle:'welcomeTitle', welcomeSub:'welcomeSub', demoBanner:'demoBanner',
+    kpiCropLabel:'kpiCropLabel', kpiCropSub:'kpiCropSub', kpiWeatherLabel:'kpiWeatherLabel',
+    kpiMarketLabel:'kpiMarketLabel', kpiMarketSub:'kpiMarketSub', kpiTasksLabel:'kpiTasksLabel', kpiTasksSub:'kpiTasksSub',
+    sageBannerTitle:'sageBannerTitle', sageBannerSub:'sageBannerSub', btnStartTour:'btnStartTour', btnOpenSage:'btnOpenSage',
+    fabLabel:'fabLabel', sageDrawerName:'sageDrawerName', sageStatus:'sageStatus', tourTitle:'tourTitle',
+    cropsTitle:'cropsTitle', cropsSub:'cropsSub', ideasTitle:'ideasTitle', ideasSub:'ideasSub',
+    healthTitle:'healthTitle', healthSub:'healthSub', lblCrop:'lblCrop', lblSymptom:'lblSymptom', lblSeverity:'lblSeverity',
+    sevMild:'sevMild', sevMod:'sevMod', sevSev:'sevSev', lblNotes:'lblNotes', photoTitle:'photoTitle', photoSub:'photoSub',
+    btnAnalyse:'btnAnalyse', btnReset:'btnReset', weatherTitle:'weatherTitle', weatherSub:'weatherSub',
+    scHumid:'scHumid', scSunny:'scSunny', scMonsoon:'scMonsoon', scHeat:'scHeat',
+    wTempLbl:'wTempLbl', wHumLbl:'wHumLbl', wRainLbl:'wRainLbl', wWindLbl:'wWindLbl',
+    wSigLbl:'wSigLbl', wChkLbl:'wChkLbl', wStatusLbl:'wStatusLbl', wStatusVal:'wStatusVal',
+    marketTitle:'marketTitle', marketSub:'marketSub', calcTitle:'calcTitle', lblQty:'lblQty', lblCost:'lblCost',
+    calcNetLbl:'calcNetLbl', marketDisclaimer:'marketDisclaimer',
+    engineTitle:'engineTitle', engineSub:'engineSub', step1T:'step1T', step1D:'step1D', step2T:'step2T', step2D:'step2D', step3T:'step3T', step3D:'step3D',
+    histTitle:'histTitle', btnClearHist:'btnClearHist', waterTitle:'waterTitle', waterSub:'waterSub', lblArea:'lblArea', lblSoil:'lblSoil',
+    tasksTitle:'tasksTitle', tasksSub:'tasksSub', progLabel:'progLabel', btnAddTask:'btnAddTask',
+    fltAll:'fltAll', fltPending:'fltPending', fltDone:'fltDone',
+    chatTitle:'chatTitle', chatSub:'chatSub', voiceLbl:'voiceLbl', btnAsk:'btnAsk', footerLine2:'footer2'
+  };
+  Object.entries(map).forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.textContent = tr[key]; });
+  tr.tBtns.forEach((lbl, i) => { const el = document.getElementById('tBtn'+i); if (el) el.textContent = lbl; });
+  document.getElementById('footerLine1').innerHTML = `${tr.footer1} <a href="https://www.linkedin.com/in/shathrak-joel/" target="_blank" rel="noopener">LinkedIn profile</a>`;
+  document.getElementById('cropSearch').placeholder = tr.cropSearchPh;
+  document.getElementById('notes').placeholder = tr.notesPh;
+  document.getElementById('newTaskInput').placeholder = tr.newTaskPh;
+  document.getElementById('question').placeholder = tr.qPh;
+  document.getElementById('sageInput').placeholder = tr.qPh;
+
+  updateThemeButton();
+  populateSelects();
+  renderCropExplorer();
+  renderIdeas();
+  renderWeather();
+  renderMarket();
+  updateCalc();
+  updateIrrigation();
+  renderTasks();
+  renderHistory();
+  renderChips();
+  if (!state.chat.length || (state.chat.length === 1 && state.chat[0].isWelcome)) {
+    state.chat = [{ role:'bot', text: tr.welcomeBot, isWelcome: true }];
+  }
+  renderChat();
+  syncContext();
+}
+
+// Crop Explorer
+function setCropCat(cat){ state.cropCat = cat; renderCropExplorer(); }
+function renderCropExplorer(){
+  const tr = t();
+  document.getElementById('cropCatPills').innerHTML = Object.keys(tr.cats).map(k =>
+    `<button type="button" class="cat-pill ${state.cropCat===k?'active':''}" onclick="setCropCat('${k}')">${tr.cats[k]}</button>`
+  ).join('');
+  const q = (document.getElementById('cropSearch').value || '').toLowerCase().trim();
+  const list = CROP_META.filter(c => (state.cropCat === 'all' || c.cat === state.cropCat) && tr.crops[c.id].toLowerCase().includes(q));
+  document.getElementById('cropCountBadge').textContent = `${list.length} ${tr.countWord}`;
+  document.getElementById('cropGrid').innerHTML = list.map(c => `
+    <button type="button" class="crop-tile ${state.crop===c.id?'selected':''}" onclick="pickCrop('${c.id}')">
+      <span class="c-em">${c.em}</span>
+      <span class="c-name">${tr.crops[c.id]}</span>
+      <span class="c-meta">${tr.seasons[c.season]}</span>
+      <span class="c-price">₹${c.price.toLocaleString('en-IN')}</span>
+    </button>
+  `).join('');
+}
+function pickCrop(id){
+  state.crop = id;
+  document.getElementById('crop').value = id;
+  syncContext();
+  showToast(`${t().cropSelectedToast} ${metaOf(id).em} ${t().crops[id]}`);
+}
+
+// Cropping Ideas
+function setIdeaTab(tab){ state.ideaTab = tab; renderIdeas(); }
+function renderIdeas(){
+  const tr = t();
+  document.getElementById('ideaTabs').innerHTML = Object.keys(tr.ideaTabs).map(k =>
+    `<button type="button" class="idea-tab ${state.ideaTab===k?'active':''}" role="tab" onclick="setIdeaTab('${k}')">${tr.ideaTabs[k]}</button>`
+  ).join('');
+  const list = tr.ideas[state.ideaTab] || [];
+  document.getElementById('ideaGrid').innerHTML = list.map((it, i) => `
+    <article class="idea-card ic-${(i%5)+1}">
+      <div class="idea-head"><span class="idea-em">${it.em}</span><span>${it.title}</span></div>
+      ${it.flow ? `<div class="rot-flow">${it.flow.map((n,idx) => `<span class="rot-node">${n}</span>${idx<it.flow.length-1?'<span>→</span>':''}`).join('')}</div>` : ''}
+      <div class="idea-body">${it.desc}</div>
+      <div class="idea-tags">${it.tags.map(tg => `<span class="idea-tag">${tg}</span>`).join('')}</div>
+      <div><button type="button" class="btn btn-soft btn-sm" onclick="askSageIdea('${escapeHtml(it.title).replace(/'/g,"&#39;")}')">${tr.askAboutIdea}</button></div>
+    </article>
+  `).join('');
+}
+function askSageIdea(title){
+  toggleSage(true);
+  state.chat.push({ role:'user', text: title });
+  const tr = t();
+  const list = Object.values(tr.ideas).flat();
+  const found = list.find(x => x.title === title);
+  state.chat.push({ role:'bot', text: found ? `**${found.em} ${found.title}**: ${found.desc} ${tr.botReplies.ideas}` : tr.botReplies.ideas });
+  renderChat();
+}
+
+function syncContext(){
+  const el = document.getElementById('crop');
+  if (el.value) state.crop = el.value;
+  state.marketCrop = state.crop;
+  const tr = t();
+  const m = metaOf(state.crop);
+  document.getElementById('kpiCropVal').textContent = `${m.em} ${tr.crops[state.crop]}`;
+  renderCropExplorer();
+  renderMarket();
+  updateCalc();
+  updateIrrigation();
+  syncEnginePreview();
+  updateSageCtx();
+}
+function updateSageCtx(){
+  const tr = t();
+  const m = metaOf(state.crop);
+  const soil = document.getElementById('soilType').value || 'loamy';
+  document.getElementById('sageCtx').innerHTML = `<span>${m.em} ${tr.crops[state.crop]}</span><span>⛅ ${tr.scenarios[state.scenario].sig}</span><span>🌱 ${tr.soils[soil]}</span>`;
+}
+
+function setSeverity(sev){
+  state.severity = sev;
+  document.querySelectorAll('.sev-btn').forEach(b => b.classList.toggle('active', b.dataset.sev === sev));
+  syncEnginePreview();
+}
+function setScenario(sc){
+  state.scenario = sc;
+  document.querySelectorAll('.sc-btn').forEach(b => b.classList.toggle('active', b.dataset.sc === sc));
+  renderWeather(); updateIrrigation(); syncEnginePreview(); updateSageCtx();
+}
+function renderWeather(){
+  const tr = t();
+  const w = WEATHER_SCENARIOS[state.scenario];
+  const info = tr.scenarios[state.scenario];
+  document.getElementById('wTemp').textContent = `${w.temp}°C`;
+  document.getElementById('wHum').textContent = `${w.hum}%`;
+  document.getElementById('wRain').textContent = `${w.rain}%`;
+  document.getElementById('wWind').textContent = `${w.wind} km/h`;
+  document.getElementById('weatherNote').textContent = info.note;
+  document.getElementById('wSigVal').textContent = info.sig;
+  document.getElementById('wChkVal').textContent = info.chk;
+  const pill = document.getElementById('weatherRiskPill');
+  pill.className = 'pill-status ' + (w.riskScore >= 32 ? 'st-high' : w.riskScore >= 18 ? 'st-mid' : 'st-low');
+  pill.textContent = w.riskScore >= 32 ? tr.riskHigh : w.riskScore >= 18 ? tr.riskMid : tr.riskLow;
+  document.getElementById('kpiWeatherVal').textContent = pill.textContent;
+  document.getElementById('kpiWeatherSub').textContent = `${w.temp}°C · ${w.hum}% RH`;
+  document.getElementById('forecastStrip').innerHTML = tr.days.map((d,i)=>`<div class="f-day"><span>${d}</span><span class="f-em">${w.icons[i]}</span><b>${w.temps[i]}°</b></div>`).join('');
+}
+function syncEnginePreview(){
+  const tr = t();
+  const symKey = document.getElementById('symptom').value || 'yellow';
+  const sevLabel = state.severity === 'mild' ? tr.sevMild : state.severity === 'severe' ? tr.sevSev : tr.sevMod;
+  document.getElementById('engineLive').innerHTML = tr.engineSummary(
+    `${metaOf(state.crop).em} ${tr.crops[state.crop]}`,
+    tr.symptoms[symKey].label,
+    sevLabel.replace(/^[^\w\u0900-\u097F\u0B80-\u0BFF]+/,'').trim(),
+    tr.scenarios[state.scenario].sig
+  );
+}
+
+// Photo preview
+function handlePhoto(e){
+  const file = e.target.files && e.target.files[0];
+  if (!file || !file.type.startsWith('image/')) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const thumb = document.getElementById('photoThumb');
+    thumb.src = ev.target.result; thumb.style.display = 'block';
+    state.photoName = file.name;
+    document.getElementById('photoSub').textContent = `${t().photoLoaded} ${file.name}`;
+  };
+  reader.readAsDataURL(file);
+}
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag');
+  if (e.dataTransfer.files.length) {
+    document.getElementById('leafPhoto').files = e.dataTransfer.files;
+    handlePhoto({ target: { files: e.dataTransfer.files } });
+  }
+});
+
+// Analyse
+function analyse(){
+  const tr = t();
+  const cropKey = document.getElementById('crop').value;
+  const symKey = document.getElementById('symptom').value;
+  const note = document.getElementById('notes').value.trim();
+  const w = WEATHER_SCENARIOS[state.scenario];
+  const score = Math.min(96, (state.severity==='mild'?20:state.severity==='moderate'?42:62) + w.riskScore);
+  const color = score >= 70 ? '#f43f5e' : score >= 45 ? '#f59e0b' : '#10b981';
+  const riskClass = score >= 70 ? 'st-high' : score >= 45 ? 'st-mid' : 'st-low';
+  const riskText = score >= 70 ? tr.riskHigh : score >= 45 ? tr.riskMid : tr.riskLow;
+  const circ = 2 * Math.PI * 29;
+  const dash = circ - (score / 100) * circ;
+  window._lastAssessmentText = `${tr.resTitle} — ${tr.crops[cropKey]}. ${tr.resObs}: ${tr.symptoms[symKey].label}. ${tr.symptoms[symKey].info} ${tr.scenarios[state.scenario].wMsg}`;
+
+  const el = document.getElementById('cropResult');
+  el.style.display = 'block';
+  el.innerHTML = `
+    <div class="result-top">
+      <div class="gauge">
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <circle cx="36" cy="36" r="29" fill="none" stroke="rgba(148,163,184,.25)" stroke-width="8"></circle>
+          <circle cx="36" cy="36" r="29" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dash.toFixed(1)}"></circle>
+        </svg>
+        <div class="gauge-text" style="color:${color}">${score}%</div>
+      </div>
+      <div style="flex:1;min-width:170px">
+        <h3>${tr.resTitle} · ${metaOf(cropKey).em} ${tr.crops[cropKey]}</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill-status ${riskClass}">${riskText}</span><span class="pill-status st-mid">${tr.verifyBadge}</span></div>
+      </div>
+    </div>
+    <p><b>${tr.resObs}:</b> ${tr.symptoms[symKey].label}</p>
+    <p>${tr.symptoms[symKey].info}</p>
+    <b style="font-size:.81rem">${tr.resNext}</b>
+    <ul>${tr.checks.map(c=>`<li>${c}</li>`).join('')}</ul>
+    <p><b>${tr.resWeather}:</b> ${tr.scenarios[state.scenario].wMsg}</p>
+    ${note?`<p><b>${tr.resNote}:</b> ${escapeHtml(note)}</p>`:''}
+    ${state.photoName?`<p><b>📸</b> ${escapeHtml(state.photoName)}</p>`:''}
+    <div class="actions" style="margin-top:11px">
+      <button type="button" class="btn btn-sky btn-sm" onclick="speakText(window._lastAssessmentText)">${tr.btnListen}</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="copyText(window._lastAssessmentText)">${tr.btnCopy}</button>
+    </div>
+    <small style="display:block;margin-top:8px;color:var(--muted)">${tr.resDemo}</small>
+  `;
+  state.history.unshift({ crop:cropKey, sym:symKey, score, time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) });
+  state.history = state.history.slice(0,5);
+  safeSet('fs_history', JSON.stringify(state.history));
+  renderHistory();
+  showToast(tr.savedToast);
+}
+function resetForm(){
+  document.getElementById('notes').value = '';
+  document.getElementById('symptom').selectedIndex = 0;
+  document.getElementById('cropResult').style.display = 'none';
+  document.getElementById('photoThumb').style.display = 'none';
+  document.getElementById('photoSub').textContent = t().photoSub;
+  document.getElementById('leafPhoto').value = '';
+  state.photoName = ''; setSeverity('moderate'); showToast(t().resetToast);
+}
+function renderHistory(){
+  const tr = t();
+  const box = document.getElementById('historyList');
+  if (!state.history.length) { box.innerHTML = `<div class="hist-item" style="color:var(--muted)">${tr.noHistory}</div>`; return; }
+  box.innerHTML = state.history.map(h => {
+    const cls = h.score >= 70 ? 'st-high' : h.score >= 45 ? 'st-mid' : 'st-low';
+    return `<div class="hist-item"><span><b>${metaOf(h.crop).em} ${tr.crops[h.crop]||h.crop}</b> · ${tr.symptoms[h.sym]?.label||h.sym}</span><span style="display:flex;align-items:center;gap:6px"><span class="pill-status ${cls}">${h.score}%</span><small style="color:var(--muted)">${h.time}</small></span></div>`;
+  }).join('');
+}
+function clearHistory(){ state.history = []; safeSet('fs_history','[]'); renderHistory(); }
+
+// Market
+function makeSparkline(pts, dir){
+  const max = Math.max(...pts), min = Math.min(...pts), span = (max-min)||1;
+  const d = pts.map((p,i)=>`${i?'L':'M'}${((i/(pts.length-1))*68+2).toFixed(1)},${(20-((p-min)/span)*16).toFixed(1)}`).join(' ');
+  const col = dir==='up'?'#10b981':dir==='down'?'#f43f5e':'#f59e0b';
+  return `<svg class="spark" viewBox="0 0 72 24" aria-hidden="true"><path d="${d}" fill="none" stroke="${col}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function renderMarket(){
+  const tr = t();
+  document.getElementById('marketList').innerHTML = CROP_META.map(m => {
+    const cls = m.dir==='up'?'trend-up':m.dir==='down'?'trend-down':'trend-flat';
+    const arr = m.dir==='up'?'▲':m.dir==='down'?'▼':'●';
+    return `<div class="market-item ${state.marketCrop===m.id?'selected':''}" onclick="selectMarketCrop('${m.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMarketCrop('${m.id}')}" role="button" tabindex="0">
+      <div class="market-name"><b>${m.em} ${tr.crops[m.id]}</b><small>${tr.seasons[m.season]}</small></div>
+      ${makeSparkline(m.pts, m.dir)}
+      <div class="price-col"><b>₹${m.price.toLocaleString('en-IN')}</b><span class="${cls}">${arr} ${m.chg}</span></div>
+    </div>`;
+  }).join('');
+  document.getElementById('kpiMarketVal').textContent = `₹${metaOf(state.marketCrop).price.toLocaleString('en-IN')}`;
+}
+function selectMarketCrop(id){ state.marketCrop = id; renderMarket(); updateCalc(); }
+function updateCalc(){
+  const active = metaOf(state.marketCrop);
+  const qty = Math.max(0, Number(document.getElementById('calcQty').value)||0);
+  const cost = Math.max(0, Number(document.getElementById('calcCost').value)||0);
+  const net = Math.round(qty * active.price - cost);
+  const out = document.getElementById('calcNetVal');
+  out.textContent = `₹${net.toLocaleString('en-IN')}`;
+  out.style.color = net >= 0 ? '#059669' : '#e11d48';
+}
+
+// Irrigation
+function updateIrrigation(){
+  const tr = t();
+  const area = Math.max(0.5, Number(document.getElementById('landSize').value)||1);
+  const soil = document.getElementById('soilType').value || 'loamy';
+  const soilFactor = soil==='sandy'?1.15:soil==='clay'?0.85:1.0;
+  const dailyL = Math.round(metaOf(state.crop).water * area * WEATHER_SCENARIOS[state.scenario].wFactor * soilFactor);
+  const freq = state.scenario==='monsoon'?tr.freqText.low:(state.scenario==='heat'||soil==='sandy')?tr.freqText.high:tr.freqText.mid;
+  document.getElementById('waterOut').innerHTML = `
+    <div class="water-stats">
+      <div class="ws"><b>${(dailyL/1000).toFixed(1)} kL</b><span>${tr.wsDaily}</span></div>
+      <div class="ws"><b>${freq}</b><span>${tr.wsFreq}</span></div>
+      <div class="ws"><b>${tr.bestTime}</b><span>${tr.wsBest}</span></div>
+    </div>
+    <p style="margin:0;font-size:.81rem;line-height:1.48"><b>${metaOf(state.crop).em} ${tr.crops[state.crop]} · ${tr.soils[soil]}:</b> ${tr.waterTips[soil]}</p>
+  `;
+  updateSageCtx();
+}
+
+// Tasks
+function saveTasks(){ safeSet('fs_tasks', JSON.stringify(state.tasks)); }
+function setTaskFilter(f){ state.taskFilter = f; renderTasks(); }
+function addTask(){
+  const inp = document.getElementById('newTaskInput');
+  const text = inp.value.trim(); if (!text) return;
+  state.tasks.unshift({ id:'t'+Date.now(), text, done:false });
+  inp.value = ''; saveTasks(); renderTasks();
+}
+function toggleTask(id){ const it = state.tasks.find(x=>x.id===id); if (it) it.done = !it.done; saveTasks(); renderTasks(); }
+function deleteTask(id){ state.tasks = state.tasks.filter(x=>x.id!==id); saveTasks(); renderTasks(); }
+function renderTasks(){
+  const total = state.tasks.length, done = state.tasks.filter(x=>x.done).length;
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById('progPct').textContent = `${pct}%`;
+  document.getElementById('progFill').style.width = `${pct}%`;
+  document.getElementById('kpiTasksVal').textContent = `${done} / ${total}`;
+  const filtered = state.tasks.filter(x => state.taskFilter==='all'?true:state.taskFilter==='done'?x.done:!x.done);
+  document.getElementById('taskList').innerHTML = filtered.map(x => `
+    <li class="task-item ${x.done?'done':''}">
+      <label><input type="checkbox" ${x.done?'checked':''} onchange="toggleTask('${x.id}')"><span>${escapeHtml(x.text)}</span></label>
+      <button type="button" class="del-btn" onclick="deleteTask('${x.id}')" aria-label="Delete task">✕</button>
+    </li>
+  `).join('');
+}
+
+// Sage AI Guide & Drawer
+function toggleSage(force){
+  const drawer = document.getElementById('sageDrawer');
+  const open = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open);
+  if (open) { renderChat(); updateSageCtx(); }
+}
+function startGuidedTour(){
+  toggleSage(true);
+  goTourStep(0);
+}
+function goTourStep(idx){
+  const targets = ['crops-card','health-card','ideas-card','market-card'];
+  document.querySelectorAll('.tour-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  const el = document.getElementById(targets[idx]);
+  if (el) {
+    el.scrollIntoView({ behavior:'smooth', block:'center' });
+    el.classList.remove('spotlight'); void el.offsetWidth; el.classList.add('spotlight');
+  }
+  state.chat.push({ role:'bot', text: t().tourMsgs[idx] });
+  renderChat();
+}
+
+function renderChips(){
+  const tr = t();
+  document.getElementById('quickChips').innerHTML = tr.chips.map(c => `<button type="button" class="chip" onclick="askPreset(this.textContent)">${c}</button>`).join('');
+  document.getElementById('sageMiniChips').innerHTML = tr.miniChips.map(c => `<button type="button" class="chip" onclick="askPreset(this.textContent)">${c}</button>`).join('');
+}
+function askPreset(text){
+  document.getElementById('question').value = text;
+  ask('inline');
+}
+function getBotReply(qRaw){
+  const q = qRaw.toLowerCase();
+  const tr = t();
+  const r = tr.botReplies;
+  const m = metaOf(state.crop);
+  const soil = document.getElementById('soilType').value || 'loamy';
+  if (/guide|tour|help|start|வழிகாட்டு|படி|गाइड|शुरू|étape|guía|paso/.test(q)) return r.guide;
+  if (/idea|intercrop|rotation|companion|profit|யோசனை|ஊடுபயிர்|லாப|आइडिया|चक्र|मुनाफा|idée|rotation|gananc|asociac/.test(q)) return r.ideas;
+  if (/my crop|selected|current|about|பயிர் பற்றி|என் பயிர்|चुनी फसल|मेरी फसल|culture actuelle|cultivo actual/.test(q))
+    return r.cropInfo(`${m.em} ${tr.crops[state.crop]}`, m.price.toLocaleString('en-IN'), tr.scenarios[state.scenario].sig, tr.soils[soil]);
+  if (/humid|rain|monsoon|ஈர|மழை|नमी|बारिश|pluie|húmed|lluv/.test(q)) return r.humid;
+  if (/price|market|sell|mandi|விலை|சந்தை|भाव|मंडी|prix|marché|precio|mercado/.test(q)) return r.market;
+  if (/yellow|மஞ்ச|पीला|पीली|पीले|jaun|amarill/.test(q)) return r.yellow;
+  if (/water|irrigat|நீர்|தண்ணீர்|सिंचाई|पानी|arros|eau|riego|agua/.test(q)) return r.water;
+  if (/pest|bug|insect|பூச்சி|कीट|ravageur|plaga/.test(q)) return r.pest;
+  return r.fallback;
+}
+function ask(src){
+  const inp = document.getElementById(src==='drawer'?'sageInput':'question');
+  const q = inp.value.trim(); if (!q) return;
+  state.chat.push({ role:'user', text: q });
+  state.chat.push({ role:'bot', text: getBotReply(q) });
+  inp.value = '';
+  renderChat();
+}
+function renderChat(){
+  const tr = t();
+  const markup = state.chat.map((m, idx) => {
+    if (m.role === 'user') return `<div class="msg user">${escapeHtml(m.text)}</div>`;
+    return `<div class="msg bot">
+      <div class="msg-name">🧙‍♂️ Sage</div>
+      <div>${fmtSage(m.text)}</div>
+      <div class="msg-actions">
+        <button type="button" class="btn btn-soft btn-sm" onclick="speakText(state.chat[${idx}].text.replace(/\\*\\*/g,''))">${tr.btnListen}</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyText(state.chat[${idx}].text.replace(/\\*\\*/g,''))">${tr.btnCopy}</button>
+      </div>
+    </div>`;
+  }).join('');
+  ['chatBox','sageChatBody'].forEach(id => {
+    const box = document.getElementById(id);
+    if (box) { box.innerHTML = markup; box.scrollTop = box.scrollHeight; }
+  });
+}
+
+// Speech & Clipboard
+function speakText(text){
+  if (!('speechSynthesis' in window)) { showToast(t().ttsUnsupported); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = t().locale; u.rate = 0.96;
+  window.speechSynthesis.speak(u);
+}
+function startVoice(src){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { showToast(t().voiceUnsupported); return; }
+  const rec = new SR();
+  rec.lang = t().locale; rec.interimResults = false;
+  showToast(t().voiceListening);
+  rec.onresult = e => {
+    const id = src==='drawer'?'sageInput':'question';
+    document.getElementById(id).value = e.results[0][0].transcript;
+    ask(src);
+  };
+  rec.onerror = () => showToast(t().voiceUnsupported);
+  rec.start();
+}
+function copyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(()=>showToast(t().copiedToast)).catch(()=>showToast(t().copiedToast));
+  } else { showToast(t().copiedToast); }
+}
+
+// Boot
+setPalette(state.palette);
+setLang(state.lang);
+
+// Register PWA service worker when served over HTTPS or localhost
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

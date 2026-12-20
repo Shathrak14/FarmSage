@@ -1,0 +1,19 @@
+{
+  "name": "Project Sage — Smart Farming Studio",
+  "short_name": "Project Sage",
+  "description": "Multilingual smart farming assistant with Sage AI guide, 20 crops, cropping ideas, weather risk insights, and profit estimator.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4faf7",
+  "theme_color": "#059669",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
